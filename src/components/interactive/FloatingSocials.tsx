@@ -57,7 +57,10 @@ export default function FloatingSocials() {
               <IoPaw className="text-secondary-ink text-sm" />
               <span>Atención Inmediata</span>
             </span>
-            <span className="text-[10px] text-muted font-normal">🐾 Lugo Vid</span>
+            <span className="text-[10px] text-muted font-normal flex items-center gap-1">
+              <IoPaw className="text-secondary-ink text-[11px]" />
+              <span>Lugo Vid</span>
+            </span>
           </div>
 
           {socials.map((social) => (
@@ -83,8 +86,9 @@ export default function FloatingSocials() {
       {/* Main trigger button */}
       <div className="relative group flex items-center justify-end">
         {!isOpen && (
-          <span className="hidden md:inline-block mr-3 bg-panel/90 border border-line text-ink text-xs px-3 py-1.5 rounded-full whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md">
-            Atención Inmediata 🐾
+          <span className="hidden md:inline-flex items-center gap-1.5 mr-3 bg-panel/90 border border-line text-ink text-xs px-3 py-1.5 rounded-full whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md">
+            <span>Atención Inmediata</span>
+            <IoPaw className="text-secondary-ink text-xs" />
           </span>
         )}
 

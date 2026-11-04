@@ -1,4 +1,6 @@
 ---
+import { FaPaw } from "react-icons/fa";
+
 interface Pillar {
   title: string;
   body: string;
@@ -39,10 +41,11 @@ const COLUMN_CLASS = {
         style={`transition-delay:${i * 80}ms`}
       >
         <span
-          class="type-label text-secondary-ink font-bold text-base"
+          class="type-label text-secondary-ink font-bold text-base inline-flex items-center gap-1.5"
           aria-hidden="true"
         >
-          {String(i + 1).padStart(2, "0")} 🐾
+          <span>{String(i + 1).padStart(2, "0")}</span>
+          <FaPaw className="text-xs text-secondary-ink shrink-0" />
         </span>
         <h3 class="type-heading mt-3 text-ink font-bold">{item.title}</h3>
         <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">

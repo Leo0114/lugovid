@@ -1,8 +1,9 @@
 export interface TermSection {
   id: string;
   title: string;
+  shortTitle: string;
   subtitle: string;
-  iconName: string;
+  iconName: "shield" | "home" | "clock" | "medical" | "paw";
   badge?: string;
   clauses: {
     number: string;
@@ -38,7 +39,8 @@ export const lugoTermsData: {
     {
       id: "requisitos",
       title: "1. Requisitos Obligatorios de Ingreso",
-      subtitle: "Filtros de salud y conducta para proteger a toda la manada",
+      shortTitle: "Requisitos de Ingreso",
+      subtitle: "Filtros de salud, vacunación y valoración para proteger a toda la manada",
       iconName: "shield",
       badge: "Indispensable",
       clauses: [
@@ -75,8 +77,10 @@ export const lugoTermsData: {
     {
       id: "estancia",
       title: "2. Filosofía, Estancia & Convivencia",
-      subtitle: "Cuidado dentro de casa 100% libre de encierro",
+      shortTitle: "Estancia Sin Jaulas",
+      subtitle: "Cuidado dentro de casa 100% libre de jaulas y en armonía",
       iconName: "home",
+      badge: "Sin Jaulas",
       clauses: [
         {
           number: "2.1",
@@ -103,7 +107,8 @@ export const lugoTermsData: {
     {
       id: "pagos-horarios",
       title: "3. Reservaciones, Tarifas & Horarios",
-      subtitle: "Condiciones de pago y ventanas de recepción y entrega",
+      shortTitle: "Tarifas & Horarios",
+      subtitle: "Condiciones de pago, anticipos y ventanas de entrega y recepción",
       iconName: "clock",
       badge: "Políticas",
       clauses: [
@@ -134,8 +139,9 @@ export const lugoTermsData: {
     {
       id: "responsiva-medica",
       title: "4. Responsiva Médica & Emergencias",
-      subtitle: "Protocolo de contingencias y atención veterinaria",
-      iconName: "cross",
+      shortTitle: "Responsiva Médica",
+      subtitle: "Protocolo de contingencias clínicas y atención veterinaria de urgencia",
+      iconName: "medical",
       badge: "Legal",
       clauses: [
         {
@@ -165,8 +171,10 @@ export const lugoTermsData: {
     {
       id: "grooming-escuela",
       title: "5. Baños, Grooming & Escuela Canina",
-      subtitle: "Especificaciones para servicios especializados",
+      shortTitle: "Baños & Escuela",
+      subtitle: "Especificaciones para estética higiénica y programas educativos",
       iconName: "paw",
+      badge: "Especiales",
       clauses: [
         {
           number: "5.1",
@@ -187,4 +195,3 @@ export const lugoTermsData: {
     },
   ],
 };
-

@@ -2,6 +2,7 @@
 interface Stat {
   value: string;
   label: string;
+  icon?: any;
 }
 
 interface Props {
@@ -36,14 +37,19 @@ const lgCols = LG_COLS[stats.length] ?? "lg:grid-cols-4";
   ]}
 >
   {
-    stats.map(({ value, label }, i) => (
+    stats.map(({ value, label, icon: Icon }, i) => (
       <div
-        class="reveal bg-canvas px-5 py-7 lg:px-7 lg:py-9"
+        class="reveal bg-canvas px-5 py-7 lg:px-7 lg:py-9 transition-colors group"
         style={`transition-delay:${i * 70}ms`}
       >
         <dt class="sr-only">{label}</dt>
         <dd>
-          <span class="type-heading block text-ink">{value}</span>
+          {Icon && (
+            <div class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary-ink text-base group-hover:scale-110 transition-transform">
+              <Icon />
+            </div>
+          )}
+          <span class="type-heading block text-ink font-extrabold">{value}</span>
           <span class="mt-2 block text-[0.8rem] leading-snug text-muted">
             {label}
           </span>

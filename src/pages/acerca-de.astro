@@ -5,15 +5,15 @@ import SplitFeature from "../components/shared/SplitFeature.astro";
 import StatGrid from "../components/shared/StatGrid.astro";
 import PillarGrid from "../components/shared/PillarGrid.astro";
 import CtaSection from "../components/shared/CtaSection.astro";
-import { FaPaw, FaWhatsapp, FaHeart, FaShieldAlt, FaAward, FaUsers } from "react-icons/fa";
+import { FaPaw, FaWhatsapp, FaHeart, FaShieldAlt, FaAward, FaUsers, FaVideo, FaTree } from "react-icons/fa";
 import placeholderImg from "../assets/images/placeholder.jpg";
 import dogImg1 from "../assets/images/gall/try/734254233_1006977762301477_2417320707885566799_n.jpg";
 
 const stats = [
-  { value: "+1,200", label: "Perritos felices hospedados" },
-  { value: "100%", label: "Monitoreo con fotos & videos" },
-  { value: "3,500m²", label: "Áreas verdes y recreativas" },
-  { value: "24/7", label: "Supervisión y cuidado profesional" },
+  { value: "+1,200", label: "Perritos felices hospedados", icon: FaPaw },
+  { value: "100%", label: "Monitoreo con fotos & videos", icon: FaVideo },
+  { value: "3,500m²", label: "Áreas verdes y recreativas", icon: FaTree },
+  { value: "24/7", label: "Supervisión y cuidado profesional", icon: FaShieldAlt },
 ];
 
 const values = [
@@ -113,8 +113,9 @@ const values = [
           <p class="text-xs text-muted italic">
             "No los vemos como simples mascotas; son miembros de la familia que merecen respeto, paciencia y mucho amor en cada minuto de su estancia."
           </p>
-          <span class="mt-2 text-xs font-bold text-primary-ink block">
-            Familia & Cuidadores de Lugo Vid 🐾
+          <span class="mt-2 text-xs font-bold text-primary-ink flex items-center gap-1.5">
+            <span>Familia & Cuidadores de Lugo Vid</span>
+            <FaPaw className="text-secondary-ink text-xs" />
           </span>
         </div>
       </SplitFeature>
