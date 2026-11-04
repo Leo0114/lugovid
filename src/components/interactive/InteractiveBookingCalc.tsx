@@ -290,7 +290,7 @@ export default function InteractiveBookingCalc({ services, defaultServiceId }: P
             </div>
 
             <p className="mb-4 text-[11px] text-muted">
-              Precio de referencia. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Precio estimado de referencia en MXN. Requiere valoración previa, cartilla al día y 50% de anticipo para apartar fecha.
             </p>
           </div>
 

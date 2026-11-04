@@ -1,6 +1,6 @@
 ---
 title: "Summer Fest canino"
-summary: "Lorem ipsum dolor sit amet, excepteur sint occaecat cupidatat."
+summary: "El festival de verano de Lugo Vid con circuito de obstáculos, albercada gigante, snacks helados y premios."
 active: true
 frequency: anual
 when: "Julio · fecha por confirmar"
@@ -15,20 +15,18 @@ price:
   unit: "perrito"
   from: false
 highlights:
-  - "Lorem ipsum dolor sit amet"
-  - "Consectetur adipiscing elit"
-  - "Sed do eiusmod tempor"
+  - "Circuito de habilidades y juegos acuáticos"
+  - "Snacks y paletas heladas caninas naturales"
+  - "Regalos de patrocinadores y fotos pro"
 cover: "../../assets/images/gall/try/736053898_1006977862301467_7752525118179817311_n.jpg"
-coverAlt: "Summer Fest canino"
+coverAlt: "Summer Fest canino en Lugo Vid"
 gallery: "gall/try"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Nuestro evento más esperado del año. Un día completo de diversión estival diseñado para que familias y perritos compartan una experiencia inolvidable.
 
-## Lorem ipsum dolor
+## Actividades del festival
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-- Lorem ipsum dolor sit amet
-- Consectetur adipiscing elit
-- Sed do eiusmod tempor incididunt
+- **Feria de destreza:** Circuitos interactivos con premios aptos para mascotas.
+- **Zona refrescante:** Paletas heladas preparadas con caldo de pollo natural y frutas aptas.
+- **Fotografía conmemorativa:** Capturamos los mejores saltos y sonrisas de tu perrito.

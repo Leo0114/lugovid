@@ -1,8 +1,9 @@
 ---
-text: "Lorem ipsum dolor: este sábado hay Pool Day, aparta el lugar de tu perrito."
+text: "¡Este sábado tenemos Pool Day en Lugo Vid! Aparta el lugar de tu perrito por WhatsApp."
 tone: promo
+active: false
 link:
-  label: "Ver evento"
+  label: "Ver detalles"
   href: "/eventos/pool-day"
 order: 2
 ---

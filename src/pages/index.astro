@@ -16,23 +16,28 @@ import { FaInstagram } from "react-icons/fa";
 import { getServicios, getEventos } from "../lib/content";
 import { waLink, MAP_URL } from "../lib/contact";
 
-const servicios = (await getServicios()).filter((s) => s.data.featured).slice(0, 4);
+const servicios = (await getServicios())
+  .filter((s) => s.data.featured)
+  .slice(0, 4);
 const eventos = await getEventos();
 // Featured events lead the rail; the rest follow in their own order.
-const eventosRail = [...eventos.filter((e) => e.data.featured), ...eventos.filter((e) => !e.data.featured)];
+const eventosRail = [
+  ...eventos.filter((e) => e.data.featured),
+  ...eventos.filter((e) => !e.data.featured),
+];
 
 const pillars = [
   {
-    title: "Atención 100% personalizada",
-    body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    title: "100% libre de jaulas",
+    body: "Ambiente hogareño dentro de casa, con áreas de convivencia y asoleadero para que jueguen y descansen sin encierro ni estrés.",
   },
   {
-    title: "Instalaciones amplias y seguras",
-    body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse.",
+    title: "Supervisión y videovigilancia",
+    body: "Instalaciones seguras con puertas y ventanas protegidas, videovigilancia y protocolos de prevención para evitar cualquier escape.",
   },
   {
-    title: "Reportes diarios en WhatsApp",
-    body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa.",
+    title: "Fotos y videos diarios",
+    body: "Te compartimos por WhatsApp fotos y videos de sus comidas, paseos y momentos felices para que tengas total tranquilidad.",
   },
 ];
 ---
@@ -46,14 +51,22 @@ const pillars = [
 
   <section class="section-y bg-canvas-alt" id="servicios">
     <div class="container-x">
-      <div class="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
+      <div
+        class="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between"
+      >
         <SectionHeader
           title="Todo lo que tu perrito necesita"
-          description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt."
+          description="Pensión, guardería de día, baños con spa, paseos y escuela canina con atención personalizada."
         />
-        <a href="/servicios" class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-ink">
+        <a
+          href="/servicios"
+          class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-ink"
+        >
           Ver todos los servicios
-          <FiArrowRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
+          <FiArrowRight
+            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </a>
       </div>
 
@@ -81,26 +94,28 @@ const pillars = [
 
   <PricingSection class="bg-canvas" />
 
-  <section class="section-y scroll-mt-20 bg-canvas-alt" id="cotizador">
+  <!-- <section class="section-y scroll-mt-20 bg-canvas-alt" id="cotizador">
     <div class="container-x">
       <SectionHeader
         align="center"
         title="Calcula la estadía de tu mascota"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam."
+        description="Selecciona el servicio y tamaño de tu perrito para cotizar. Recuerda que requerimos valoración previa y cartilla al día."
         class="mb-10"
       />
       <div class="mx-auto max-w-5xl">
         <BookingCalculator />
       </div>
     </div>
-  </section>
+  </section> -->
 
   <section class="section-y bg-canvas" id="galeria">
     <div class="container-x">
-      <div class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div
+        class="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+      >
         <SectionHeader
           title="Huellitas felices"
-          description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt."
+          description="Momentos reales de juego, descanso y diversión en nuestras instalaciones de Colima."
         />
         <a
           href="https://www.instagram.com/lugo.vid/"
@@ -119,16 +134,22 @@ const pillars = [
 
   <section class="section-y bg-canvas-alt">
     <div class="container-x">
-      <SectionHeader align="center" title="Cuidado con amor y responsabilidad" class="mb-12" />
+      <SectionHeader
+        align="center"
+        title="Cuidado con amor y responsabilidad"
+        class="mb-12"
+      />
       <PillarGrid items={pillars} columns={3} />
     </div>
   </section>
 
   <CtaSection
     title="¿Listo para consentir a tu perrito?"
-    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Escríbenos por WhatsApp o visítanos en nuestras instalaciones."
+    description="Escríbenos por WhatsApp para agendar su día de valoración o apartar su estancia en Av. Niños Héroes 1275, Colima."
     primaryLabel="Escríbenos por WhatsApp"
-    primaryHref={waLink("Hola Lugo Vid, quiero conocer más sobre sus servicios")}
+    primaryHref={waLink(
+      "Hola Lugo Vid, quiero conocer más sobre sus servicios",
+    )}
     primaryExternal={true}
     secondaryLabel="Cómo llegar"
     secondaryHref={MAP_URL}

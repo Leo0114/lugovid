@@ -12,6 +12,7 @@ import BookingCalculator from "@/components/interactive/BookingCalculator.astro"
 import SectionHeader from "@/components/shared/SectionHeader.astro";
 import { getServicios } from "@/lib/content";
 import SizePriceTable from "@/components/ui/SizePriceTable.astro";
+import TermsConsentModal from "@/components/interactive/TermsConsentModal";
 
 export const prerender = true;
 
@@ -121,6 +122,10 @@ const message = `Hola Lugo Vid, quiero información del servicio: ${title}`;
         </section>
       )
     }
+
+    <div class="container-x pb-12">
+      <TermsConsentModal client:visible variant="banner" />
+    </div>
   </article>
 
   {

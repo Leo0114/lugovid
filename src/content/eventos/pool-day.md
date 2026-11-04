@@ -1,6 +1,6 @@
 ---
 title: "Pool Day sabatino"
-summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do."
+summary: "Sábados de chapuzón, alberca canina, dinámicas de agua y descanso en el asoleadero para refrescar el fin de semana."
 active: true
 frequency: semanal
 when: "Sábados · 11:00 a 14:00"
@@ -15,20 +15,18 @@ price:
   unit: "perrito"
   from: false
 highlights:
-  - "Lorem ipsum dolor sit amet"
-  - "Consectetur adipiscing elit"
-  - "Sed do eiusmod tempor"
+  - "Acceso a alberca canina con rampas"
+  - "Juguetes acuáticos flotantes"
+  - "Supervisión permanente y secado cuidadoso"
 cover: "../../assets/images/gall/try/736879167_1006977965634790_3702154388498350641_n.jpg"
-coverAlt: "Perritos nadando en la alberca"
+coverAlt: "Perritos nadando en la alberca de Lugo Vid"
 gallery: "gall/try"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+El calor de Colima se disfruta mejor con un chapuzón entre amigos. Nuestro Pool Day sabatino es la actividad favorita de los perritos enérgicos que aman el agua y el juego al aire libre.
 
-## Lorem ipsum dolor
+## Normas de convivencia
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-- Lorem ipsum dolor sit amet
-- Consectetur adipiscing elit
-- Sed do eiusmod tempor incididunt
+- **Evaluación previa:** Aseguramos que cada perrito disfrute el agua a su propio ritmo sin ser forzado.
+- **Rampas y acceso seguro:** Entradas suaves para evitar resbalones o sobreesfuerzo articular.
+- **Secado y descanso:** Al terminar la actividad acuática, secamos a cada perrito y reposan en nuestro asoleadero.

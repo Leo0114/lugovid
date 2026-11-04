@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
+import TermsConsentModal from "../components/interactive/TermsConsentModal";
 import { FaWhatsapp, FaInstagram, FaTiktok, FaFacebookF, FaPhoneAlt, FaMapMarkerAlt, FaClock, FaExternalLinkAlt, FaPaw } from "react-icons/fa";
 
 const phone = "312 593 8264";
@@ -11,7 +12,7 @@ const socialChannels = [
   {
     name: "WhatsApp",
     handle: "Atención Inmediata",
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
+    desc: "Canal directo para cotizar estancias, agendar valoración previa y recibir reportes con fotos y videos de tu mascota.",
     url: waHref,
     btnText: "Escribir por WhatsApp",
     icon: FaWhatsapp,
@@ -21,7 +22,7 @@ const socialChannels = [
   {
     name: "Instagram",
     handle: "@lugo.vid",
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
+    desc: "Historias diarias, fotografías y momentos espontáneos de los perritos conviviendo felices en el asoleadero.",
     url: "https://www.instagram.com/lugo.vid/",
     btnText: "Ver Instagram",
     icon: FaInstagram,
@@ -31,7 +32,7 @@ const socialChannels = [
   {
     name: "TikTok",
     handle: "@lugovid2021",
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
+    desc: "Videos divertidos, dinámicas de juego en alberca, antes y después de baños y la vida real dentro de Lugo Vid.",
     url: "https://www.tiktok.com/@lugovid2021",
     btnText: "Seguir en TikTok",
     icon: FaTiktok,
@@ -41,7 +42,7 @@ const socialChannels = [
   {
     name: "Facebook",
     handle: "Lugovid",
-    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
+    desc: "Promociones especiales, avisos de temporada, recomendaciones de cuidado canino y comunicación con la comunidad.",
     url: "https://www.facebook.com/p/Lugovid-100089677875237/",
     btnText: "Ir a Facebook",
     icon: FaFacebookF,
@@ -58,8 +59,8 @@ const socialChannels = [
   <PageHero
     eyebrow="Siempre Conectados"
     title="Contacto & Redes Sociales"
-    subtitle="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore."
-    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+    subtitle="Estamos a tu disposición en Colima para resolver dudas sobre guardería, pensión, baños y escuela canina."
+    description="Escríbenos o visítanos en nuestras instalaciones. Recuerda que para ingresar a pensión o guardería requerimos un día previo de valoración para la seguridad de tu perrito."
   />
 
   <!-- Main Social Media Channels Showcase (Primary Focus) -->
@@ -75,7 +76,7 @@ const socialChannels = [
           ¿Por dónde prefieres hablar con nosotros?
         </h2>
         <p class="type-body text-muted mt-3">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.
+          Elige la plataforma de tu preferencia o comunícate vía WhatsApp para una respuesta inmediata.
         </p>
       </div>
 
@@ -121,6 +122,11 @@ const socialChannels = [
           })
         }
       </div>
+
+      <!-- Protocolo y Responsiva Card Component -->
+      <div class="mt-12">
+        <TermsConsentModal client:visible variant="card" />
+      </div>
     </div>
   </section>
 
@@ -141,7 +147,7 @@ const socialChannels = [
             </h3>
 
             <p class="text-xs text-white/65 leading-relaxed mb-6">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Instalaciones seguras y hogareñas diseñadas para el bienestar animal: áreas de juego, asoleadero, videovigilancia y cuidado 100% libre de jaulas.
             </p>
 
             <div class="space-y-4 pt-4 border-t border-white/10 text-xs">
@@ -164,8 +170,10 @@ const socialChannels = [
               <div class="flex items-start gap-3">
                 <FaClock className="text-secondary-ink text-base shrink-0 mt-0.5" />
                 <div>
-                  <span class="font-bold text-white block">Horario de Servicio:</span>
-                  <p class="text-white/75 mt-0.5">Lunes a Domingo: 7:30 AM - 7:30 PM</p>
+                  <span class="font-bold text-white block">Horarios de Atención:</span>
+                  <p class="text-white/75 mt-0.5">Lunes a Viernes: 8:00 AM – 7:00 PM</p>
+                  <p class="text-white/75">Sábados: 8:00 AM – 5:00 PM</p>
+                  <p class="text-white/75">Domingos: 10:00 AM – 1:00 PM</p>
                 </div>
               </div>
             </div>

@@ -1,11 +1,11 @@
 ---
-title: "El segundo hogar más feliz de Colima"
-text: "Lorem ipsum dolor sit amet, duis aute irure dolor in reprehenderit in voluptate."
-tag: "Guardería y pensión"
+title: "El segundo hogar más feliz y seguro de Colima"
+text: "Estancia dentro de casa 100% libre de jaulas, videovigilancia, paseos con correa y reportes diarios en video."
+tag: "Pensión y guardería"
 cover: "../../assets/images/gall/try/735439278_1006978195634767_3881777385582859827_n.jpg"
-coverAlt: "El segundo hogar más feliz de Colima"
+coverAlt: "Pensión y guardería canina Lugo Vid"
 cta:
-  label: "Ver servicios"
+  label: "Nuestros servicios"
   href: "/servicios"
 secondary:
   label: "Cotizar estadía"

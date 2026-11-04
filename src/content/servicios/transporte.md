@@ -1,29 +1,27 @@
 ---
 title: "Transporte puerta a puerta"
-summary: "Lorem ipsum dolor sit amet, sunt in culpa qui officia deserunt."
-badge: "Colima"
+summary: "Servicio de traslado seguro y cómodo para recoger y entregar a tu perrito en tu domicilio en la zona metropolitana de Colima."
+badge: "Taxi canino"
 icon: car
 tone: accent
 order: 5
 featured: false
-schedule: "Lorem ipsum: 7:30 a 19:30"
+schedule: "L–V 8:00 a 19:00 · Sáb 8:00 a 17:00"
 price:
   amount: 100
   unit: "viaje"
-  note: "Lorem ipsum: zona metropolitana de Colima"
+  note: "Tarifa para la zona urbana de Colima y Villa de Álvarez."
 includes:
-  - "Lorem ipsum dolor sit amet"
-  - "Consectetur adipiscing elit"
-  - "Sed do eiusmod tempor"
-
+  - "Vehículo adaptado, ventilado y seguro"
+  - "Sujeción y arnés de seguridad para el viaje"
+  - "Puntualidad en recolección y entrega"
+  - "Notificación en tiempo real de salida y llegada"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+¿No tienes tiempo de traer a tu perrito a la guardería, pensión o spa? Nuestro servicio de transporte canino recoge a tu mascota en la puerta de tu casa y te la devuelve limpia, cansada y feliz.
 
-## Lorem ipsum dolor
+## Seguridad en el traslado
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-- Lorem ipsum dolor sit amet
-- Consectetur adipiscing elit
-- Sed do eiusmod tempor incididunt
+- **Traslados confortables:** Espacio ventilado, limpio y con arneses de sujeción para evitar movimientos bruscos.
+- **Puntualidad garantizada:** Coordinamos el horario de llegada con anticipación por WhatsApp.
+- **Trato cariñoso:** Subimos y bajamos a tu perrito con calma y paciencia, sin prisas ni estrés.

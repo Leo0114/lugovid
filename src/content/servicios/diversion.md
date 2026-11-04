@@ -1,30 +1,29 @@
 ---
 title: "Juego y alberca"
-summary: "Lorem ipsum dolor sit amet, aliquam lorem ante dapibus in viverra."
+summary: "Alberca canina, asoleadero y circuito de dinámicas para que tu perrito juegue y se refresque seguro."
 badge: "Recreación"
 icon: paw
 tone: rose
 order: 6
 featured: true
-schedule: "Lorem ipsum: 7:30 a 19:30"
+schedule: "Sábados y eventos especiales · 11:00 a 14:00"
 price:
-  amount: 350
+  amount: 150
   unit: "día"
-  note: "Lorem ipsum: alberca y circuito de juego"
+  note: "Incluye acceso a alberca, dinámicas y supervisión continua."
 includes:
-  - "Lorem ipsum dolor sit amet"
-  - "Consectetur adipiscing elit"
-  - "Sed do eiusmod tempor"
+  - "Alberca canina limpia y segura"
+  - "Juegos de pelota y túneles de destreza"
+  - "Asoleadero para descansar y secarse al sol"
+  - "Supervisión cercana del equipo de cuidadores"
 cover: "../../assets/images/gall/try/736879167_1006977965634790_3702154388498350641_n.jpg"
-coverAlt: "Perritos en la alberca"
+coverAlt: "Perritos en la alberca de Lugo Vid"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Los perritos necesitan socializar, jugar y refrescarse. Nuestra área de alberca y recreación al aire libre está diseñada para estimular sus sentidos y fomentar una convivencia positiva entre amigos de cuatro patas.
 
-## Lorem ipsum dolor
+## Diversión con total seguridad
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-- Lorem ipsum dolor sit amet
-- Consectetur adipiscing elit
-- Sed do eiusmod tempor incididunt
+- **Grupos moderados y compatibles:** Organizamos la dinámica por tamaños y niveles de energía.
+- **Higiene del agua:** Mantenimiento y limpieza constante para cuidar la piel y ojos de los perritos.
+- **Zona de secado y descanso:** Espacio sombreado y asoleadero para reposar después del chapuzón.

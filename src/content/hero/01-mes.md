@@ -1,12 +1,12 @@
 ---
-title: "Lorem ipsum, el plan del mes para tu perrito"
-text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore."
-tag: "Este mes"
+title: "Escuela Canina: educación y sana convivencia"
+text: "Programa continuo de 5 fines de semana enfocado en socialización, hábitos y estructura positiva libre de jaulas."
+tag: "Nuevo programa"
 cover: "../../assets/images/placeholder.jpg"
-coverAlt: "Lorem ipsum, el plan del mes para tu perrito"
+coverAlt: "Escuela canina Lugo Vid Colima"
 cta:
-  label: "Ver eventos"
-  href: "/eventos"
+  label: "Conocer escuela"
+  href: "/servicios/escuela-canina"
 secondary:
   label: "Preguntar por WhatsApp"
   href: "whatsapp"

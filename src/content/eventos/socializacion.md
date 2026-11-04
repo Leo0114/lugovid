@@ -1,6 +1,6 @@
 ---
 title: "Tarde de socialización"
-summary: "Lorem ipsum dolor sit amet, ut enim ad minim veniam quis."
+summary: "Sesión grupal guiada para cachorros y adultos donde aprenden lenguaje corporal, convivencia pacífica y autocontrol."
 active: true
 frequency: semanal
 when: "Miércoles · 17:00 a 19:00"
@@ -15,19 +15,17 @@ price:
   unit: "perrito"
   from: false
 highlights:
-  - "Lorem ipsum dolor sit amet"
-  - "Consectetur adipiscing elit"
-  - "Sed do eiusmod tempor"
+  - "Grupos filtrados por tamaño y energía"
+  - "Corrección positiva y lectura de señales"
+  - "Ambiente seguro dentro de casa y patio"
 cover: "../../assets/images/gall/try/735439278_1006978195634767_3881777385582859827_n.jpg"
-coverAlt: "Perrito en sesión de socialización"
+coverAlt: "Perrito en sesión de socialización en Lugo Vid"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Aprender a convivir con otros perros de manera tranquila es la base para paseos sin tirones ni ladridos. En nuestras tardes de socialización promovemos encuentros armónicos y respetuosos.
 
-## Lorem ipsum dolor
+## Metodología
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-- Lorem ipsum dolor sit amet
-- Consectetur adipiscing elit
-- Sed do eiusmod tempor incididunt
+- **Interacciones guiadas:** Observamos los micro-comportamientos para prevenir fricciones o sobreexcitación.
+- **Pausas activas de calma:** Enseñamos a los perritos a desconectar y relajarse aún en presencia de otros compañeros.
+- **Consejos para tutores:** Te explicamos los avances y recomendaciones prácticas para continuar en casa.

@@ -1,6 +1,6 @@
 ---
 title: "Cumpleañeros del mes"
-summary: "Lorem ipsum dolor sit amet, duis aute irure dolor in reprehenderit."
+summary: "Celebramos el cumpleaños de los consentidos del mes con pastel perruno apto, juegos temáticos y sesión de fotos."
 active: true
 frequency: mensual
 when: "Último sábado del mes"
@@ -15,19 +15,17 @@ price:
   unit: "festejado"
   from: false
 highlights:
-  - "Lorem ipsum dolor sit amet"
-  - "Consectetur adipiscing elit"
-  - "Sed do eiusmod tempor"
+  - "Pastel especial apto para perritos"
+  - "Fotografía digital conmemorativa"
+  - "Juegos grupales y dinámica festiva"
 cover: "../../assets/images/gall/try/734254233_1006977762301477_2417320707885566799_n.jpg"
-coverAlt: "Fiesta de cumpleaños perruna"
+coverAlt: "Fiesta de cumpleaños perruna en Lugo Vid"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+¡Una fiesta hecha a su medida! Dedicamos el último sábado de cada mes a consentir y celebrar la vida de nuestros perritos cumpleañeros con ingredientes 100% seguros y aptos para su consumo.
 
-## Lorem ipsum dolor
+## Dinámica del festejo
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-- Lorem ipsum dolor sit amet
-- Consectetur adipiscing elit
-- Sed do eiusmod tempor incididunt
+- **Pastel artesanal canino:** Elaborado con ingredientes naturales libres de harinas refinadas o azúcares dañinos.
+- **Convivencia supervisada:** Espacio seguro con sus mejores amigos de la manada.
+- **Recuerdo fotográfico:** Enviamos a los tutores una galería con los mejores momentos del festejo.

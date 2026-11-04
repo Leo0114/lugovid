@@ -7,6 +7,7 @@ import ServiceCard from "@/components/cards/ServiceCard.astro";
 import ContactActions from "@/components/ui/ContactActions.astro";
 import OffersCarousel from "@/components/sliders/OffersCarousel.astro";
 import BookingCalculator from "@/components/interactive/BookingCalculator.astro";
+import TermsConsentModal from "@/components/interactive/TermsConsentModal";
 import { FiChevronDown } from "react-icons/fi";
 import { getServicios } from "@/lib/content";
 import { waLink, TEL_HREF, PHONE_DISPLAY } from "@/lib/contact";
@@ -16,19 +17,19 @@ const servicios = await getServicios();
 const faqs = [
   {
     q: "¿Qué requisitos necesita mi perrito para ingresar a guardería o pensión?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    a: "Para proteger la salud de todos los perritos, solicitamos asistir a 1 día previo de guardería para valoración (con costo extra), cartilla de vacunación completa, desparasitación interna y externa vigente (NexGard, Bravecto o Simparica), traer su propia comida en porciones, correa o transportadora, acudir aseado sin pulgas ni garrapatas y no encontrarse en celo.",
   },
   {
     q: "¿Cómo son los reportes que envían a los dueños por WhatsApp?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.",
+    a: "Durante su estancia te enviamos fotos y videos diarios mostrando cómo convive, juega, come y descansa con sus amigos perrunos, para que disfrutes tu viaje o jornada laboral con total paz mental.",
   },
   {
-    q: "¿Qué pasa si mi mascota tiene una dieta especial o medicamentos?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit.",
+    q: "¿Qué pasa con la comida y medicamentos de mi mascota?",
+    a: "Pedimos a cada tutor traer el alimento habitual de su mascota para evitar alteraciones digestivas o cambios de ánimo. Si requiere medicamento, lo suministramos con gusto siguiendo tus instrucciones médicas precisas.",
   },
   {
-    q: "¿Hacen paseos individuales o grupales?",
-    a: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Cillum dolore eu fugiat nulla pariatur excepteur sint occaecat.",
+    q: "¿Cómo son los paseos y horarios de entrega?",
+    a: "La pensión incluye 2 paseos diarios de 15 min y la guardería 1 paseo diario, siempre con supervisión y correa. Los horarios de atención son: L–V de 8:00 am a 7:00 pm, Sáb de 8:00 am a 5:00 pm y Dom de 10:00 am a 1:00 pm. La hora límite de salida en pensión es a las 12:00 pm (posterior a esa hora se cobra cuota de guardería).",
   },
 ];
 ---
@@ -38,8 +39,8 @@ const faqs = [
   description="Servicios completos para tu perro: Guardería canina, pensión, paseos, baños spa, transporte y mucha diversión en Colima. WhatsApp 312 593 8264"
 >
   <PageHero
-    title="Servicios para tu perrito"
-    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    title="Servicios pensados para su felicidad"
+    description="Pensión hogareña 100% sin jaulas, guardería diurna, grooming profesional, paseos y escuela canina con amor y dedicación en Colima."
   >
     <ContactActions
       class="mt-8"
@@ -51,8 +52,14 @@ const faqs = [
 
   <section class="section-y bg-canvas-alt">
     <div class="container-x">
-      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <div
+        class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+      >
         {servicios.map((entry) => <ServiceCard entry={entry} class="reveal" />)}
+      </div>
+
+      <div class="mt-12">
+        <TermsConsentModal client:visible variant="card" />
       </div>
     </div>
   </section>
@@ -63,25 +70,31 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section-y bg-canvas-alt" id="cotizador-servicios">
+  <!-- <section class="section-y bg-canvas-alt" id="cotizador-servicios">
     <div class="container-x">
       <SectionHeader
         align="center"
         title="Cotiza tu paquete en segundos"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt."
+        description="Calcula la estancia o baño de tu perrito según su peso y tamaño con base en nuestras tarifas oficiales."
         class="mb-10"
       />
       <div class="mx-auto max-w-5xl">
         <BookingCalculator />
       </div>
     </div>
-  </section>
+  </section> -->
 
   <section class="section-y bg-canvas">
     <div class="container-x max-w-3xl">
-      <SectionHeader align="center" title="Preguntas frecuentes" class="mb-10" />
+      <SectionHeader
+        align="center"
+        title="Preguntas frecuentes"
+        class="mb-10"
+      />
 
-      <div class="divide-y divide-line rounded-2xl bg-panel shadow-e1 ring-1 ring-line">
+      <div
+        class="divide-y divide-line rounded-2xl bg-panel shadow-e1 ring-1 ring-line"
+      >
         {
           faqs.map((faq) => (
             <details class="group px-5 md:px-6">
@@ -92,7 +105,9 @@ const faqs = [
                   aria-hidden="true"
                 />
               </summary>
-              <p class="pb-5 text-sm leading-relaxed text-muted md:text-base">{faq.a}</p>
+              <p class="pb-5 text-sm leading-relaxed text-muted md:text-base">
+                {faq.a}
+              </p>
             </details>
           ))
         }
@@ -100,20 +115,31 @@ const faqs = [
 
       <p class="mt-6 text-center text-sm text-muted">
         ¿Otra duda?
-        <a href={waLink("Hola Lugo Vid, tengo una pregunta")} target="_blank" rel="noopener noreferrer" class="font-semibold text-primary-ink underline">
+        <a
+          href={waLink("Hola Lugo Vid, tengo una pregunta")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-primary-ink underline"
+        >
           Escríbenos
         </a>
         o llama al
-        <a href={TEL_HREF} class="font-semibold text-primary-ink underline tabular-nums">{PHONE_DISPLAY}</a>.
+        <a
+          href={TEL_HREF}
+          class="font-semibold text-primary-ink underline tabular-nums"
+          >{PHONE_DISPLAY}</a
+        >.
       </p>
     </div>
   </section>
 
   <CtaSection
     title="Tu perrito merece los mejores cuidados"
-    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    description="Aparta tu fecha con el 50% de anticipo o visítanos en Av. Niños Héroes 1275, Colima. ¡Estamos listos para recibirlo!"
     primaryLabel="Escríbenos por WhatsApp"
-    primaryHref={waLink("Hola Lugo Vid, deseo agendar servicios para mi perrito")}
+    primaryHref={waLink(
+      "Hola Lugo Vid, deseo agendar servicios para mi perrito",
+    )}
     primaryExternal={true}
     secondaryLabel="Llamar ahora"
     secondaryHref={TEL_HREF}

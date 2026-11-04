@@ -1,6 +1,6 @@
 ---
 title: "Día de spa mensual"
-summary: "Lorem ipsum dolor sit amet, cillum dolore eu fugiat nulla."
+summary: "Jornada de relajación con aromaterapia, masajes desestresantes, mascarilla facial canina y baño completo de burbujas."
 active: true
 frequency: mensual
 when: "Primer domingo del mes"
@@ -11,18 +11,15 @@ order: 4
 featured: false
 location: "Instalaciones Lugo Vid"
 highlights:
-  - "Lorem ipsum dolor sit amet"
-  - "Consectetur adipiscing elit"
-  - "Sed do eiusmod tempor"
-
+  - "Baño aromaterapéutico antiestrés"
+  - "Mascarilla facial e hidratación de cojinetes"
+  - "Música relajante y cepillado profundo"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Un domingo dedicado a renovar la energía de tu perrito. Diseñado especialmente para mascotas que experimentan tensión, estrés citadino o que simplemente merecen el máximo confort.
 
-## Lorem ipsum dolor
+## Beneficios de la sesión
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-- Lorem ipsum dolor sit amet
-- Consectetur adipiscing elit
-- Sed do eiusmod tempor incididunt
+- **Reducción de estrés:** Música de baja frecuencia y esencias suaves calmantes.
+- **Cuidado dermatológico:** Productos hipoalergénicos que devuelven suavidad y brillo al pelaje.
+- **Atención personalizada:** Cada sesión es guiada por cuidadores con paciencia y cariño.
