@@ -31,7 +31,7 @@ const {
 const external = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
-<section class:list={["section-y bg-primary-dark text-white", className]}>
+<section class:list={["section-y relative overflow-hidden bg-primary-dark text-white", className]}>
   <div class="container-x relative isolate">
     <div
       class="pointer-events-none absolute -right-32 -top-40 -z-10 h-80 w-80 rounded-full bg-white/10 blur-3xl"
@@ -51,7 +51,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
             </p>
           )
         }
-        <h2 class="type-title mt-4 text-white font-bold">{title}</h2>
+        <h2 class:list={["type-title text-white font-bold", eyebrow && "mt-4"]}>{title}</h2>
         {
           description && (
             <p class="type-body mt-5 text-white/90 leading-relaxed">{description}</p>
@@ -59,10 +59,10 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
         }
       </div>
 
-      <div class="flex shrink-0 flex-wrap items-center gap-3">
+      <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
         <a
           href={primaryHref}
-          class="btn btn-onPrimary group"
+          class="btn btn-onPrimary group w-full sm:w-auto"
           {...primaryExternal ? external : {}}
         >
           {primaryLabel}
@@ -76,7 +76,7 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
           secondaryLabel && secondaryHref && (
             <a
               href={secondaryHref}
-              class="btn btn-glass"
+              class="btn btn-glass w-full sm:w-auto"
               {...(secondaryExternal ? external : {})}
             >
               {secondaryLabel}

@@ -8,7 +8,7 @@ cta:
   label: "Nuestros servicios"
   href: "/servicios"
 secondary:
-  label: "Cotizar estadía"
-  href: "/#cotizador"
+  label: "Ver precios"
+  href: "/#precios"
 order: 3
 ---

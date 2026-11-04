@@ -35,7 +35,9 @@ const resolve = (href: string, title: string) =>
       aria-roledescription="carrusel"
       aria-label="Lo más destacado"
     >
-      <div class="swiper h-[min(86svh,48rem)] min-h-[34rem]">
+      {/* Height comes from the tallest slide (never clipped), with a floor
+          that fills most of the screen on phones, tablets and desktop. */}
+      <div class="swiper">
         <div class="swiper-wrapper">
           {slides.map((slide, i) => {
             const { title, text, tag, cover, coverAlt, cta, secondary } = slide.data;
@@ -43,7 +45,7 @@ const resolve = (href: string, title: string) =>
             const alt = secondary && resolve(secondary.href, title);
             const Heading = i === 0 ? "h1" : "h2";
             return (
-              <div class="swiper-slide relative isolate !flex items-end">
+              <div class="swiper-slide hero-slide relative isolate !flex items-end">
                 <Image
                   src={cover}
                   alt={coverAlt}
@@ -58,21 +60,21 @@ const resolve = (href: string, title: string) =>
                   aria-hidden="true"
                 />
 
-                <div class="container-x pb-28 md:pb-32">
-                  <div class="hero-copy max-w-2xl">
+                <div class:list={["container-x pt-28", slides.length > 1 ? "pb-24 md:pb-28" : "pb-12 md:pb-16"]}>
+                  <div class="hero-copy w-full max-w-2xl">
                     {tag && (
-                      <span class="inline-flex rounded-full bg-white/12 px-3 py-1 text-[12px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
-                        {tag}
+                      <span class="inline-flex max-w-full rounded-full bg-white/12 px-3 py-1 text-[12px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
+                        <span class="truncate">{tag}</span>
                       </span>
                     )}
-                    <Heading class="type-display mt-4 text-balance text-white">{title}</Heading>
-                    <p class="mt-4 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">{text}</p>
+                    <Heading class="hero-title mt-4 text-white">{title}</Heading>
+                    <p class="mt-4 max-w-xl text-[15px] leading-relaxed text-pretty text-white/80 sm:text-base md:text-lg">{text}</p>
 
                     <div class="mt-7 flex flex-wrap items-center gap-3">
                       <a
                         href={main.href}
                         {...(main.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        class="press group inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-semibold text-baseBlack transition-colors hover:bg-accent-light"
+                        class="press group inline-flex h-12 max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 text-[15px] font-semibold text-baseBlack transition-colors hover:bg-accent-light sm:px-6"
                       >
                         {cta.label}
                         <FiArrowRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
@@ -81,9 +83,9 @@ const resolve = (href: string, title: string) =>
                         <a
                           href={alt.href}
                           {...(alt.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          class="press inline-flex h-12 items-center gap-2 rounded-full bg-white/10 px-6 text-[15px] font-semibold text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white/20"
+                          class="press inline-flex h-12 max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-5 text-[15px] font-semibold text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white/20 sm:px-6"
                         >
-                          {secondary.href === "whatsapp" && <FaWhatsapp className="h-[18px] w-[18px]" aria-hidden="true" />}
+                          {secondary.href === "whatsapp" && <FaWhatsapp className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />}
                           {secondary.label}
                         </a>
                       )}
@@ -100,7 +102,7 @@ const resolve = (href: string, title: string) =>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10">
           {/* Controls sit bottom-left, under the copy: the bottom-right corner
               belongs to the floating contact button. */}
-          <div class="container-x flex items-center gap-4 pb-8 md:pb-10">
+          <div class="container-x flex items-center gap-3 pb-6 sm:gap-4 md:pb-10">
             <div class="pointer-events-auto flex gap-2" data-pagination />
             <div class="pointer-events-auto flex gap-2">
               <button type="button" data-prev class="hero-nav press" aria-label="Anterior">
@@ -122,6 +124,32 @@ const resolve = (href: string, title: string) =>
 </script>
 
 <style>
+  /* Swiper defaults to 100% heights; let the content set them instead. */
+  .hero :global(.swiper-wrapper) {
+    height: auto;
+  }
+  .hero-slide {
+    height: auto !important;
+    min-height: clamp(34rem, 88svh, 50rem);
+  }
+  /* Phones in landscape: keep it short enough to see the CTA. */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .hero-slide {
+      min-height: 26rem;
+    }
+  }
+
+  /* Display type sized for the slide itself: never more than 3 lines. */
+  .hero-title {
+    font-size: clamp(1.875rem, 1.2rem + 3.4vw, 4rem);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
   .hero :global(.hero-bullet) {
     position: relative;
     height: 2.75rem;

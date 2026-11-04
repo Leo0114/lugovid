@@ -48,10 +48,10 @@ export default function FloatingSocials() {
   ];
 
   return (
-    <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 lg:bottom-8 lg:right-8 z-50 flex flex-col items-end gap-3 select-none">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6 lg:bottom-8 lg:right-8 z-50 flex flex-col items-end gap-3 select-none print:hidden">
       {/* Expanded Menu */}
       {isOpen && (
-        <div className="flex flex-col gap-2.5 mb-2 bg-panel/95 backdrop-blur-md p-3.5 rounded-2xl shadow-2xl border border-line animate-in fade-in slide-in-from-bottom-4 duration-200 min-w-[240px]">
+        <div className="flex flex-col gap-2.5 mb-2 bg-panel/95 backdrop-blur-md p-3.5 rounded-2xl shadow-2xl border border-line animate-in fade-in slide-in-from-bottom-4 duration-200 min-w-[240px] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-7rem)] overflow-y-auto">
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-line text-xs font-bold text-primary-ink uppercase tracking-wider">
             <span className="flex items-center gap-1.5">
               <IoPaw className="text-secondary-ink text-sm" />

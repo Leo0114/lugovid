@@ -34,7 +34,7 @@ export const lugoTermsData: {
     horarios: "Lunes a Viernes de 8:00 am a 7:00 pm, Sábados de 8:00 am a 5:00 pm y Domingos de 10:00 am a 1:00 pm",
   },
   declaracionInicial:
-    "El presente documento establece el Pacto de Cuidado, Términos del Servicio y la Responsiva Mutua entre el Tutor responsable y Lugo Vid. Nuestro compromiso es brindar una estancia hogareña, segura, respetuosa y 100% libre de jaulas, priorizando siempre la integridad, salud y felicidad de cada mascota.",
+    "El presente documento establece el Pacto de Cuidado, Términos del Servicio y el Consentimiento Mutuo entre el Tutor responsable y Lugo Vid. Nuestro compromiso es brindar una estancia hogareña, segura, respetuosa y 100% libre de jaulas, priorizando siempre la integridad, salud y felicidad de cada mascota.",
   secciones: [
     {
       id: "requisitos",
@@ -138,8 +138,8 @@ export const lugoTermsData: {
     },
     {
       id: "responsiva-medica",
-      title: "4. Responsiva Médica & Emergencias",
-      shortTitle: "Responsiva Médica",
+      title: "4. Autorización Médica & Emergencias",
+      shortTitle: "Autorización Médica",
       subtitle: "Protocolo de contingencias clínicas y atención veterinaria de urgencia",
       iconName: "medical",
       badge: "Legal",

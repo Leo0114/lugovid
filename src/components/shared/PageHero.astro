@@ -1,14 +1,28 @@
 ---
+/**
+ * Top block of every inner page.
+ *
+ * By default it sits on the shared photo from `src/constants/media.ts`
+ * (change it there once). Pass `image` to use another photo, or
+ * `image={false}` for the plain variant on the page canvas.
+ *
+ * Slotted content (buttons, chips) can read `surface` to pick light-on-dark
+ * styles: on a photo the hero is always dark, in both themes.
+ */
 import { Image } from "astro:assets";
+import { FaPaw } from "react-icons/fa";
+import { PAGE_HERO_IMAGE, PAGE_HERO_POSITION } from "@/constants/media";
 
 interface Props {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   description?: string;
-  /** Optional backdrop. Without it the hero sits on the page canvas. */
-  image?: ImageMetadata;
+  /** Backdrop photo. Defaults to the shared hero image; `false` disables it. */
+  image?: ImageMetadata | false;
   imageAlt?: string;
+  /** CSS `object-position` to keep the subject in frame on every screen. */
+  imagePosition?: string;
   class?: string;
 }
 
@@ -17,8 +31,9 @@ const {
   title,
   subtitle,
   description,
-  image,
+  image = PAGE_HERO_IMAGE,
   imageAlt = "",
+  imagePosition = image === PAGE_HERO_IMAGE ? PAGE_HERO_POSITION : "50% 50%",
   class: className = "",
 } = Astro.props;
 
@@ -27,25 +42,44 @@ const onImage = Boolean(image);
 
 <section
   class:list={[
-    "relative isolate overflow-hidden",
-    onImage ? "bg-baseBlack" : "bg-canvas hairline-b",
+    "page-hero relative isolate overflow-hidden",
+    onImage ? "bg-baseBlack text-white" : "bg-canvas text-ink hairline-b",
     className,
   ]}
+  data-surface={onImage ? "image" : "page"}
 >
   {
-    image && (
+    image ? (
       <>
         <Image
           src={image}
           alt={imageAlt}
-          widths={[768, 1280, 1920]}
+          widths={[640, 960, 1280, 1920, 2560]}
           sizes="100vw"
           loading="eager"
           fetchpriority="high"
-          class="absolute inset-0 -z-20 h-full w-full object-cover"
+          class="page-hero-img absolute inset-0 -z-20 h-full w-full object-cover"
+          style={`object-position:${imagePosition}`}
+        />
+        {/* Phones: copy sits low, so the scrim rises from the bottom.
+            Tablets and up: copy sits left, so the scrim runs left to right. */}
+        <div
+          class="absolute inset-0 -z-10 bg-linear-to-t from-baseBlack via-baseBlack/75 to-baseBlack/20 md:bg-linear-to-r md:from-baseBlack/90 md:via-baseBlack/55 md:to-baseBlack/0"
+          aria-hidden="true"
         />
         <div
-          class="absolute inset-0 -z-10 bg-linear-to-b from-baseBlack/80 via-baseBlack/60 to-baseBlack/85"
+          class="absolute inset-x-0 bottom-0 -z-10 hidden h-1/3 bg-linear-to-t from-baseBlack/60 to-transparent md:block"
+          aria-hidden="true"
+        />
+      </>
+    ) : (
+      <>
+        <div
+          class="absolute inset-0 -z-20 bg-linear-to-b from-primary/10 via-canvas to-canvas"
+          aria-hidden="true"
+        />
+        <FaPaw
+          className="pointer-events-none absolute -right-10 -top-6 -z-10 h-56 w-56 rotate-12 text-primary/[0.07] md:right-8 md:h-72 md:w-72"
           aria-hidden="true"
         />
       </>
@@ -54,34 +88,33 @@ const onImage = Boolean(image);
 
   <div
     class:list={[
-      "container-x",
-      onImage ? "py-28 lg:py-36" : "pb-14 pt-12 lg:pb-20 lg:pt-16",
+      "container-x flex",
+      onImage
+        ? "min-h-[clamp(26rem,64svh,40rem)] items-end pb-12 pt-28 md:items-center md:py-20"
+        : "pb-14 pt-12 md:pb-16 md:pt-16 lg:pb-20 lg:pt-20",
     ]}
   >
-    <div class="max-w-3xl">
+    <div class="page-hero-copy w-full max-w-2xl">
       {
         eyebrow && (
           <p
             class:list={[
-              "type-eyebrow flex items-center gap-3",
-              onImage ? "text-secondary-ink" : "text-accent",
+              "inline-flex max-w-full items-center gap-2 rounded-full px-3 py-1 text-[12px] font-semibold",
+              onImage
+                ? "bg-white/12 text-white ring-1 ring-white/25 backdrop-blur-md"
+                : "bg-primary/10 text-primary-ink ring-1 ring-primary/15 dark:bg-primary/20",
             ]}
           >
-            <span
-              class:list={[
-                "h-px w-8",
-                onImage ? "bg-secondary/60" : "bg-accent/45",
-              ]}
-              aria-hidden="true"
-            />
-            {eyebrow}
+            <FaPaw className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span class="truncate">{eyebrow}</span>
           </p>
         )
       }
 
       <h1
         class:list={[
-          "type-display mt-5",
+          "type-display",
+          eyebrow && "mt-4",
           onImage ? "text-white" : "text-ink",
         ]}
       >
@@ -92,8 +125,8 @@ const onImage = Boolean(image);
         subtitle && (
           <p
             class:list={[
-              "type-subheading mt-5",
-              onImage ? "text-white/85" : "text-ink/85",
+              "type-subheading mt-4 max-w-xl text-pretty",
+              onImage ? "text-white/85" : "text-ink/80",
             ]}
           >
             {subtitle}
@@ -105,7 +138,7 @@ const onImage = Boolean(image);
         description && (
           <p
             class:list={[
-              "type-body mt-5 max-w-2xl",
+              "mt-4 max-w-xl text-[15px] leading-relaxed text-pretty md:text-base",
               onImage ? "text-white/70" : "text-muted",
             ]}
           >
@@ -118,3 +151,33 @@ const onImage = Boolean(image);
     </div>
   </div>
 </section>
+
+<style>
+  /* One authored moment on arrival: the photo settles while the copy rises. */
+  @media (prefers-reduced-motion: no-preference) {
+    .page-hero-img {
+      animation: hero-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .page-hero-copy {
+      animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+    }
+  }
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

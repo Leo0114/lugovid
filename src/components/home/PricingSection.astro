@@ -9,6 +9,7 @@ import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { getEventos, getServicios } from "@/lib/content";
 import { formatMXN } from "@/lib/pricing";
 import { ICONS, TONES } from "@/lib/icons";
+import { waLink } from "@/lib/contact";
 import SectionHeader from "@/components/shared/SectionHeader.astro";
 import SizePriceTable from "@/components/ui/SizePriceTable.astro";
 
@@ -16,7 +17,7 @@ interface Props {
   title?: string;
   description?: string;
   featuredId?: string;
-  /** Anchor of the calculator on the same page. */
+  /** Where "Cotizar" goes. Defaults to a WhatsApp chat about the featured service. */
   quoteHref?: string;
   class?: string;
 }
@@ -25,7 +26,7 @@ const {
   title = "Precios claros, sin sorpresas",
   description = "Tarifas transparentes por tamaño y peso en pesos mexicanos. Consulta nuestros paquetes de pensión, guardería y grooming.",
   featuredId,
-  quoteHref = "#cotizador",
+  quoteHref,
   class: className = "",
 } = Astro.props;
 
@@ -35,6 +36,8 @@ const events = (await getEventos()).filter((e) => e.data.price);
 const featured = priced.find((s) => s.id === featuredId) ?? priced[0];
 const rest = priced.filter((s) => s !== featured);
 const fp = featured?.data.price;
+const quote = quoteHref ?? (featured ? waLink(`Hola Lugo Vid, quiero cotizar: ${featured.data.title}`) : "#");
+const quoteExternal = /^https?:/.test(quote);
 ---
 
 {
@@ -50,9 +53,9 @@ const fp = featured?.data.price;
               aria-hidden="true"
             />
             <h3 class="text-lg font-bold">{featured.data.title}</h3>
-            <p class="mt-5 flex items-baseline gap-2">
+            <p class="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
               {fp.from && <span class="text-sm text-white/70">Desde</span>}
-              <span class="text-6xl font-extrabold leading-none tracking-[-0.03em] tabular-nums">{formatMXN(fp.amount)}</span>
+              <span class="text-5xl font-extrabold sm:text-6xl leading-none tracking-[-0.03em] tabular-nums">{formatMXN(fp.amount)}</span>
               <span class="text-base font-medium text-white/70">/ {fp.unit}</span>
             </p>
             {fp.note && <p class="mt-3 max-w-sm text-sm leading-relaxed text-white/75">{fp.note}</p>}
@@ -67,7 +70,8 @@ const fp = featured?.data.price;
 
             <div class="mt-auto flex flex-wrap items-center gap-3 pt-8">
               <a
-                href={quoteHref}
+                href={quote}
+                {...(quoteExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 class="press group inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-deep transition-colors hover:bg-accent-light"
               >
                 Cotizar

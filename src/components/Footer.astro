@@ -8,19 +8,16 @@ const mapUrl = "https://www.bing.com/maps/default.aspx?v=2&where1=Av.+Ni%C3%B1os
 const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20sus%20servicios%20caninos";
 ---
 
-<footer class="relative overflow-hidden bg-deep text-white pt-16 pb-12 border-t border-white/10">
-  <!-- Decorative dog paw prints watermark -->
-  <div class="pointer-events-none absolute -right-12 -top-12 text-white/5 text-9xl select-none">
-    🐾
-  </div>
-  <div class="pointer-events-none absolute left-10 bottom-6 text-white/5 text-8xl select-none">
-    🐾
-  </div>
+<footer class="relative isolate overflow-hidden bg-deep text-white pt-14 pb-24 md:pt-16 md:pb-12 border-t border-white/10">
+  <!-- Decorative paw watermarks: icons (not emoji) so they render the same
+       on every device and never sit on top of the content. -->
+  <FaPaw className="pointer-events-none absolute -right-10 -top-10 -z-0 h-40 w-40 rotate-12 text-white/[0.04] select-none" aria-hidden="true" />
+  <FaPaw className="pointer-events-none absolute -bottom-6 left-6 -z-0 hidden h-32 w-32 -rotate-12 text-white/[0.04] select-none md:block" aria-hidden="true" />
 
   <div class="container-x relative">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
       <!-- Col 1: Brand & Philosophy -->
-      <div class="lg:col-span-4">
+      <div class="sm:col-span-2 lg:col-span-4">
         <a href="/" class="inline-flex items-center gap-3 group">
           <div class="h-16 w-auto flex items-center">
             <Image
@@ -43,7 +40,7 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
             rel="noopener noreferrer"
             aria-label="WhatsApp"
             title="WhatsApp"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary-ink border border-primary/30 hover:bg-primary hover:text-white transition-all duration-300 shadow-sm hover:scale-110"
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-white/8 text-white border border-white/15 hover:bg-primary hover:border-primary transition-all duration-300 shadow-sm hover:scale-110"
           >
             <FaWhatsapp className="text-xl" />
           </a>
@@ -53,7 +50,7 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
             rel="noopener noreferrer"
             aria-label="Facebook"
             title="Facebook"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/20 text-secondary-ink border border-secondary/30 hover:bg-secondary hover:text-white transition-all duration-300 shadow-sm hover:scale-110"
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-white/8 text-white border border-white/15 hover:bg-secondary-dark hover:border-secondary-dark transition-all duration-300 shadow-sm hover:scale-110"
           >
             <FaFacebookF className="text-lg" />
           </a>
@@ -63,7 +60,7 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
             rel="noopener noreferrer"
             aria-label="Instagram"
             title="Instagram"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary-ink border border-primary/30 hover:bg-primary hover:text-white transition-all duration-300 shadow-sm hover:scale-110"
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-white/8 text-white border border-white/15 hover:bg-primary hover:border-primary transition-all duration-300 shadow-sm hover:scale-110"
           >
             <FaInstagram className="text-lg" />
           </a>
@@ -73,7 +70,7 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
             rel="noopener noreferrer"
             aria-label="TikTok"
             title="TikTok"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/20 text-secondary-ink border border-secondary/30 hover:bg-secondary hover:text-white transition-all duration-300 shadow-sm hover:scale-110"
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-white/8 text-white border border-white/15 hover:bg-secondary-dark hover:border-secondary-dark transition-all duration-300 shadow-sm hover:scale-110"
           >
             <FaTiktok className="text-lg" />
           </a>
@@ -81,7 +78,7 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
             href="tel:3125938264"
             aria-label="Llamar"
             title="Llamar"
-            class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 text-primary-ink border border-primary/30 hover:bg-primary hover:text-white transition-all duration-300 shadow-sm hover:scale-110"
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-white/8 text-white border border-white/15 hover:bg-primary hover:border-primary transition-all duration-300 shadow-sm hover:scale-110"
           >
             <FaPhoneAlt className="text-base" />
           </a>
@@ -96,22 +93,22 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
         </h4>
         <ul class="space-y-2.5 text-sm text-white/65">
           <li>
-            <a href="/" class="hover:text-secondary-ink transition-colors">Inicio</a>
+            <a href="/" class="hover:text-white transition-colors">Inicio</a>
           </li>
           <li>
-            <a href="/servicios" class="hover:text-secondary-ink transition-colors">Nuestros Servicios</a>
+            <a href="/servicios" class="hover:text-white transition-colors">Nuestros Servicios</a>
           </li>
           <li>
-            <a href="/eventos" class="hover:text-secondary-ink transition-colors">Eventos</a>
+            <a href="/eventos" class="hover:text-white transition-colors">Eventos</a>
           </li>
           <li>
-            <a href="/acerca-de" class="hover:text-secondary-ink transition-colors">Quiénes Somos</a>
+            <a href="/acerca-de" class="hover:text-white transition-colors">Quiénes Somos</a>
           </li>
           <li>
-            <a href="/contacto" class="hover:text-secondary-ink transition-colors">Contacto</a>
+            <a href="/contacto" class="hover:text-white transition-colors">Contacto</a>
           </li>
           <li>
-            <a href="/terminos" class="hover:text-secondary-ink transition-colors font-medium text-white/90">Términos & Responsiva</a>
+            <a href="/terminos" class="hover:text-white transition-colors font-medium text-white/90">Términos del servicio</a>
           </li>
         </ul>
       </div>
@@ -124,22 +121,22 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
         </h4>
         <ul class="space-y-2 text-sm text-white/65">
           <li class="flex items-center gap-2">
-            <FaPaw className="text-xs text-secondary-ink shrink-0" /> Pensión Canina (Sin Jaulas)
+            <FaPaw className="text-xs text-secondary shrink-0" /> Pensión Canina (Sin Jaulas)
           </li>
           <li class="flex items-center gap-2">
-            <FaPaw className="text-xs text-secondary-ink shrink-0" /> Guardería de Día (hasta 9h)
+            <FaPaw className="text-xs text-secondary shrink-0" /> Guardería de Día (hasta 9h)
           </li>
           <li class="flex items-center gap-2">
-            <FaPaw className="text-xs text-secondary-ink shrink-0" /> Baños & Grooming (Lunes 30% OFF)
+            <FaPaw className="text-xs text-secondary shrink-0" /> Baños & Grooming (Lunes 30% OFF)
           </li>
           <li class="flex items-center gap-2">
-            <FaPaw className="text-xs text-secondary-ink shrink-0" /> Paseos & Ejercicio
+            <FaPaw className="text-xs text-secondary shrink-0" /> Paseos & Ejercicio
           </li>
           <li class="flex items-center gap-2">
-            <FaPaw className="text-xs text-secondary-ink shrink-0" /> Escuela Canina (10 Sesiones)
+            <FaPaw className="text-xs text-secondary shrink-0" /> Escuela Canina (10 Sesiones)
           </li>
           <li class="flex items-center gap-2">
-            <FaPaw className="text-xs text-secondary-ink shrink-0" /> Transporte Puerta a Puerta
+            <FaPaw className="text-xs text-secondary shrink-0" /> Transporte Puerta a Puerta
           </li>
         </ul>
       </div>
@@ -157,17 +154,17 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
             rel="noopener noreferrer"
             class="flex items-start gap-2.5 hover:text-white transition-colors group"
           >
-            <FaMapMarkerAlt className="text-secondary-ink text-base shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
+            <FaMapMarkerAlt className="text-secondary text-base shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
             <span>{address}</span>
           </a>
 
           <div class="flex items-start gap-2.5 text-white/65">
-            <FaClock className="text-secondary-ink text-sm shrink-0 mt-0.5" />
+            <FaClock className="text-secondary text-sm shrink-0 mt-0.5" />
             <div class="space-y-0.5">
               <p class="font-semibold text-white/85">Horarios de atención:</p>
-              <p>L–V: 8:00 AM – 7:00 PM</p>
-              <p>Sáb: 8:00 AM – 5:00 PM</p>
-              <p>Dom: 10:00 AM – 1:00 PM</p>
+              <p>Lun a Vie: 8:00 AM a 7:00 PM</p>
+              <p>Sábado: 8:00 AM a 5:00 PM</p>
+              <p>Domingo: 10:00 AM a 1:00 PM</p>
             </div>
           </div>
         </div>
@@ -176,7 +173,7 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+          class="press mt-5 inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[#25D366] px-5 text-sm font-bold text-[#06361b] shadow-md transition-colors hover:bg-[#2ee072]"
         >
           <FaWhatsapp className="text-base" />
           <span>Escríbenos por WhatsApp</span>
@@ -186,14 +183,14 @@ const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20gustar
 
     <!-- Bottom Bar -->
     <div class="mt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/55">
-      <div class="flex items-center gap-1.5">
-        <span>© {new Date().getFullYear()} Lugo Vid Guardería Canina. Todos los derechos reservados. Hecho con</span>
-        <FaHeart className="text-red-500 inline text-xs" />
-        <span>para perritos felices.</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-4">
+      <p class="text-center md:text-left text-pretty">
+        © {new Date().getFullYear()} Lugo Vid Guardería Canina. Todos los derechos reservados. Hecho con
+        <FaHeart className="mx-0.5 inline-block align-[-1px] text-[11px] text-rose-400" aria-label="amor" />
+        para perritos felices.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="/terminos" class="hover:text-white transition-colors underline-offset-4 hover:underline">
-          Términos & Responsiva
+          Términos del servicio
         </a>
         <span class="text-white/30">•</span>
         <a href="/contacto" class="hover:text-white/80 transition-colors">

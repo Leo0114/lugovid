@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   FaShieldAlt,
   FaCheck,
@@ -17,10 +17,23 @@ interface Props {
 
 export default function TermsConsentModal({
   variant = "card",
-  title = "Pacto de Cuidado & Responsiva de Servicios",
+  title = "Pacto de cuidado y términos del servicio",
   className = "",
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
+
+  // Lock page scroll and close on Escape while the dialog is open.
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
 
   const keyPoints = [
     {
@@ -44,7 +57,7 @@ export default function TermsConsentModal({
       desc: "50% de anticipo para apartar fecha. Salida en pensión hasta las 12:00 pm (después aplica guardería).",
     },
     {
-      title: "Responsiva Médica",
+      title: "Autorización Médica",
       desc: "Autorización de traslado y atención veterinaria ante emergencias con aviso inmediato al tutor.",
     },
   ];
@@ -66,11 +79,11 @@ export default function TermsConsentModal({
               </h3>
               <p className="text-xs md:text-sm text-muted leading-relaxed">
                 Para el bienestar de tu perrito y de toda la manada, operamos con
-                protocolos claros de admisión, estancia sin jaulas y responsiva médica.
+                protocolos claros de admisión, estancia sin jaulas y autorización médica para emergencias.
               </p>
             </div>
 
-            <div className="flex flex-wrap sm:flex-col items-stretch gap-2.5 shrink-0">
+            <div className="flex flex-col min-[420px]:flex-row sm:flex-col items-stretch gap-2.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
@@ -83,7 +96,7 @@ export default function TermsConsentModal({
                 className="btn btn-primary text-xs uppercase tracking-wider py-2.5 px-4 flex items-center justify-center gap-1.5"
               >
                 <FaSignature className="text-xs" />
-                <span>Firmar responsiva</span>
+                <span>Leer y firmar</span>
               </a>
             </div>
           </div>
@@ -100,10 +113,10 @@ export default function TermsConsentModal({
             </div>
             <div>
               <h4 className="text-sm font-bold text-ink">
-                Protocolo de Ingreso & Responsiva Lugo Vid
+                Protocolo de ingreso Lugo Vid
               </h4>
               <p className="text-xs text-muted mt-0.5">
-                Requerimos valoración previa de guardería, cartilla al día y aceptación de responsiva.
+                Requerimos valoración previa de guardería, cartilla al día y aceptación de los términos del servicio.
               </p>
             </div>
           </div>
@@ -133,7 +146,7 @@ export default function TermsConsentModal({
         >
           <span className="text-muted flex items-center gap-2">
             <FaShieldAlt className="text-secondary-ink" />
-            <span>Aceptación de responsiva obligatoria al ingresar</span>
+            <span>Aceptación de términos obligatoria al ingresar</span>
           </span>
           <button
             type="button"
@@ -148,27 +161,30 @@ export default function TermsConsentModal({
       {/* Accessible Interactive Modal Overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-baseBlack/70 backdrop-blur-xs animate-fadeIn"
+          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-baseBlack/70 backdrop-blur-xs"
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="relative w-full max-w-2xl rounded-3xl bg-panel p-6 md:p-8 shadow-e3 border border-line space-y-6 max-h-[90vh] overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="terms-modal-title"
+            className="relative w-full max-w-2xl rounded-t-3xl sm:rounded-3xl bg-panel p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 md:p-8 shadow-e3 border border-line space-y-6 max-h-[92dvh] overflow-y-auto overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-line pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-secondary-ink flex items-center gap-1.5">
                   <FaShieldAlt /> Protocolo Oficial
                 </span>
-                <h3 className="text-xl md:text-2xl font-bold text-ink mt-1">
+                <h3 id="terms-modal-title" className="text-xl md:text-2xl font-bold text-ink mt-1 text-balance">
                   Pacto de Cuidado & Requisitos de Admisión
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="h-9 w-9 rounded-full bg-canvas hover:bg-line text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
+                className="h-10 w-10 shrink-0 rounded-full bg-canvas hover:bg-line text-muted hover:text-ink flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Cerrar modal"
               >
                 <FaTimes />
@@ -183,8 +199,8 @@ export default function TermsConsentModal({
                   className="p-3.5 rounded-2xl bg-canvas border border-line space-y-1"
                 >
                   <h4 className="font-bold text-ink flex items-center gap-2">
-                    <span className="h-5 w-5 rounded-full bg-secondary/15 text-secondary-ink flex items-center justify-center text-[10px] shrink-0 font-mono">
-                      ✓
+                    <span className="h-5 w-5 rounded-full bg-secondary/15 text-secondary-ink flex items-center justify-center text-[9px] shrink-0">
+                      <FaCheck aria-hidden="true" />
                     </span>
                     {item.title}
                   </h4>
@@ -199,12 +215,12 @@ export default function TermsConsentModal({
             <div className="p-4 rounded-2xl bg-canvas-alt border border-line text-xs text-muted space-y-2">
               <p>
                 <strong>Importante:</strong> Al contratar cualquier servicio en Lugo Vid, el tutor
-                acepta nuestra responsiva médica y los horarios de atención (L–V 8:00 a 19:00, Sáb
-                8:00 a 17:00, Dom 10:00 a 13:00).
+                acepta la autorización médica para emergencias y los horarios de atención (lunes a viernes
+                de 8:00 a 19:00, sábado de 8:00 a 17:00 y domingo de 10:00 a 13:00).
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
@@ -217,7 +233,7 @@ export default function TermsConsentModal({
                 className="w-full sm:w-auto btn btn-primary py-2.5 px-5 text-xs font-bold flex items-center justify-center gap-2"
               >
                 <FaSignature className="text-xs" />
-                <span>Ir a la página de Términos & Firmar</span>
+                <span>Leer términos y firmar</span>
               </a>
             </div>
           </div>

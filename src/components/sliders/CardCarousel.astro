@@ -44,8 +44,8 @@ const SIZE = {
   aria-roledescription="carrusel"
   aria-label={label ?? title}
 >
-  <div class="mb-6 flex items-end justify-between gap-6 md:mb-8">
-    <div class="max-w-2xl">
+  <div class="mb-6 flex items-end justify-between gap-4 md:mb-8 md:gap-6">
+    <div class="min-w-0 max-w-2xl">
       {title && <h2 class="type-title text-balance text-ink">{title}</h2>}
       {description && <p class="type-body mt-3 text-muted">{description}</p>}
       <slot name="header" />
@@ -72,8 +72,9 @@ const SIZE = {
     </div>
   </div>
 
-  <!-- Bleeds to the right edge on small screens so the next card peeks in. -->
-  <div class="swiper !overflow-visible">
+  <!-- Bleeds to the screen edges on phones so the next card peeks in, while
+       the rail itself stays inside the viewport (no sideways page scroll). -->
+  <div class="swiper rail-track">
     <div class="swiper-wrapper">
       <slot />
     </div>
@@ -94,6 +95,31 @@ const SIZE = {
 </script>
 
 <style>
+  .rail {
+    min-width: 0;
+  }
+  /* Cancel the container gutter so slides travel edge to edge; Swiper
+     subtracts this padding from its size, so the snap points still line up
+     with the page grid. */
+  .rail-track {
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    /* Room for the card lift + shadow, which overflow: hidden would cut. */
+    padding-block: 0.5rem 1.5rem;
+    margin-block: -0.5rem -1.5rem;
+  }
+  @media (min-width: 768px) {
+    .rail-track {
+      margin-inline: -2rem;
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .rail-track {
+      margin-inline: -2.5rem;
+      padding-inline: 2.5rem;
+    }
+  }
   .rail :global(.swiper-slide) {
     height: auto;
   }

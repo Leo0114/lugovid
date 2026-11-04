@@ -4,7 +4,7 @@ import PageHero from "../components/shared/PageHero.astro";
 import TermsAcceptanceApp from "../components/interactive/TermsAcceptanceApp";
 import SectionHeader from "../components/shared/SectionHeader.astro";
 import CtaSection from "../components/shared/CtaSection.astro";
-import { FaShieldAlt, FaHeart, FaPaw, FaWhatsapp, FaFileContract, FaCheckCircle } from "react-icons/fa";
+import { FaShieldAlt, FaHeart, FaPaw, FaFileContract, FaCheckCircle } from "react-icons/fa";
 import { waLink, TEL_HREF, PHONE_DISPLAY } from "../lib/contact";
 
 const guarantees = [
@@ -32,79 +32,83 @@ const guarantees = [
 ---
 
 <Layout
-  title="Términos, Condiciones & Responsiva | Lugo Vid Guardería Canina Colima"
-  description="Conoce el Pacto de Cuidado y Responsiva Médica de Lugo Vid en Colima. Requisitos de ingreso, estancia libre de jaulas, horarios y firma digital exportable en PDF."
+  title="Términos del Servicio | Lugo Vid Guardería Canina Colima"
+  description="Conoce el pacto de cuidado de Lugo Vid en Colima: requisitos de ingreso, estancia libre de jaulas, horarios, autorización médica y firma digital con comprobante en PDF."
 >
   <PageHero
-    eyebrow="Pacto de Cuidado & Transparencia"
-    title="Términos del Servicio & Responsiva"
-    subtitle="La seguridad y bienestar de tu perro son nuestra máxima prioridad. Conoce nuestras políticas claras de cuidado, convivencia y atención médica."
-    description="En Lugo Vid creemos en la confianza mutua y la responsabilidad compartida. Aquí podrás revisar cada cláusula, completar los datos de tu perrito, firmar digitalmente y descargar tu comprobante oficial en PDF o enviarlo por WhatsApp."
+    eyebrow="Pacto de cuidado y transparencia"
+    title="Términos del Servicio"
+    subtitle="La seguridad y el bienestar de tu perro son nuestra prioridad. Revisa nuestras políticas de cuidado, convivencia y atención médica."
+    imageAlt="Perrito feliz corriendo en el pasto"
   >
-    <div class="mt-6 flex flex-wrap gap-2.5">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-primary/10 text-primary-ink">
-        <FaCheckCircle className="text-xs" /> Libre de Jaulas
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-secondary/10 text-secondary-ink">
-        <FaShieldAlt className="text-xs" /> Protocolo Sanitario
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-accent/15 text-amber-700 dark:text-accent">
-        <FaFileContract className="text-xs" /> Firma Digital en Línea
-      </span>
-    </div>
+    <ul class="mt-6 flex flex-wrap gap-2">
+      <li class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
+        <FaCheckCircle className="text-[11px] text-secondary" aria-hidden="true" /> Libre de jaulas
+      </li>
+      <li class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
+        <FaShieldAlt className="text-[11px] text-secondary" aria-hidden="true" /> Protocolo sanitario
+      </li>
+      <li class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
+        <FaFileContract className="text-[11px] text-secondary" aria-hidden="true" /> Firma digital en línea
+      </li>
+    </ul>
+    <a
+      href="#firma"
+      class="btn btn-onPrimary mt-7"
+    >
+      <FaFileContract className="text-sm" aria-hidden="true" />
+      Ir a firmar
+    </a>
   </PageHero>
 
   <!-- Guarantees Grid -->
-  <section class="section-y bg-canvas">
+  <section class="bg-canvas py-12 md:py-16">
     <div class="container-x">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {
           guarantees.map((item) => {
             const Icon = item.icon;
             return (
-              <div class="card p-5 md:p-6 flex flex-col justify-between">
-                <div>
-                  <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary-ink flex items-center justify-center text-lg mb-3">
-                    <Icon />
-                  </div>
+              <li class="reveal flex gap-4 rounded-2xl bg-panel p-5 shadow-e1 ring-1 ring-line sm:flex-col sm:gap-0 md:p-6">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg text-primary-ink sm:mb-4 dark:bg-primary/20">
+                  <Icon aria-hidden="true" />
+                </span>
+                <div class="min-w-0">
                   <h3 class="text-base font-bold text-ink">{item.title}</h3>
-                  <p class="text-xs text-muted mt-1.5 leading-relaxed">{item.desc}</p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted">{item.desc}</p>
                 </div>
-              </div>
+              </li>
             );
           })
         }
-      </div>
+      </ul>
     </div>
   </section>
 
   <!-- Main Interactive Terms & Digital Signature Application -->
-  <section class="section-y bg-canvasAlt" id="responsiva-app">
+  <section class="section-y bg-canvas-alt scroll-mt-16" id="terminos-app">
     <div class="container-x">
-      <div class="max-w-3xl mx-auto mb-12 text-center">
-        <SectionHeader
-          align="center"
-          title="Documento Oficial de Admisión & Cuidado"
-          description="Selecciona una sección para revisar cada cláusula. Al completar los datos y firmar digitalmente, podrás generar y descargar tu contrato oficial en PDF o enviarlo por WhatsApp."
-        />
-      </div>
+      <SectionHeader
+        align="center"
+        title="Lee, completa y firma"
+        description="Revisa cada sección, completa los datos de tu perrito y firma con el dedo o el mouse. Al terminar verás tu documento listo para descargar en PDF o enviar por WhatsApp."
+        class="mb-10 md:mb-12"
+      />
 
-      <div class="w-full">
-        <TermsAcceptanceApp client:load />
-      </div>
+      <TermsAcceptanceApp client:load />
     </div>
   </section>
 
   <!-- Notice of Attention & Physical Address -->
   <section class="section-y bg-canvas">
     <div class="container-x max-w-3xl text-center space-y-4">
-      <h3 class="text-xl font-bold text-ink">
+      <h2 class="type-heading text-ink text-balance">
         ¿Tienes dudas sobre los requisitos o el protocolo de ingreso?
-      </h3>
-      <p class="text-sm text-muted leading-relaxed">
+      </h2>
+      <p class="text-sm md:text-base text-muted leading-relaxed text-pretty">
         Estamos a tu disposición en Av. Niños Héroes 1275, Colima, o vía WhatsApp al{" "}
-        <a href={waLink("Hola Lugo Vid, tengo dudas sobre los términos y responsiva")} target="_blank" rel="noopener noreferrer" class="font-bold text-primary-ink underline">
-          312 593 8264
+        <a href={waLink("Hola Lugo Vid, tengo dudas sobre los términos del servicio")} target="_blank" rel="noopener noreferrer" class="font-bold text-primary-ink underline">
+          {PHONE_DISPLAY}
         </a>
         . Recuerda que no recibimos ni entregamos mascotas fuera de nuestros horarios oficiales por respeto al descanso del grupo.
       </p>
@@ -112,7 +116,6 @@ const guarantees = [
   </section>
 
   <CtaSection
-    eyebrow="Atención Personalizada"
     title="¿Listo para agendar el día de valoración de tu perrito?"
     description="Escríbenos por WhatsApp para coordinar la fecha de guardería previa y resolver cualquier inquietud sobre la estancia de tu mejor amigo."
     primaryLabel="Escribir por WhatsApp"
