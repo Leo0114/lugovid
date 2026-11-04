@@ -18,24 +18,49 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const servicios = await getServicios();
-  return servicios.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return servicios.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
 }
 
 const { entry } = Astro.props;
-const { title, summary, badge, icon, tone, cover, coverAlt, schedule, includes, gallery, price, quotable } = entry.data;
+const {
+  title,
+  summary,
+  badge,
+  icon,
+  tone,
+  cover,
+  coverAlt,
+  schedule,
+  includes,
+  gallery,
+  price,
+  quotable,
+} = entry.data;
 const { Content } = await render(entry);
 const others = (await getServicios()).filter((s) => s.id !== entry.id);
 const message = `Hola Lugo Vid, quiero información del servicio: ${title}`;
 ---
 
-<Layout title={`${title} | Lugo Vid Colima`} description={summary} image={cover?.src} imageAlt={coverAlt ?? title} type="article">
+<Layout
+  title={`${title} | Lugo Vid Colima`}
+  description={summary}
+  image={cover?.src}
+  imageAlt={coverAlt ?? title}
+  type="article"
+>
   <article>
     <header class="container-x pt-8 md:pt-12">
       <a
         href="/servicios"
         class="group inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-primary-ink"
       >
-        <FiArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" aria-hidden="true" />
+        <FiArrowLeft
+          className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5"
+          aria-hidden="true"
+        />
         Servicios
       </a>
 
@@ -53,37 +78,60 @@ const message = `Hola Lugo Vid, quiero información del servicio: ${title}`;
         />
 
         <div>
-          {badge && (
-            <span class="inline-flex rounded-full bg-primary/10 px-3 py-1 text-[12px] font-semibold text-primary-ink dark:bg-primary/20">
-              {badge}
-            </span>
-          )}
-          <h1 class="type-display mt-4 text-balance text-ink" transition:name={`servicio-title-${entry.id}`}>
+          {
+            badge && (
+              <span class="inline-flex rounded-full bg-primary/10 px-3 py-1 text-[12px] font-semibold text-primary-ink dark:bg-primary/20">
+                {badge}
+              </span>
+            )
+          }
+          <h1
+            class="type-display mt-4 text-balance text-ink"
+            transition:name={`servicio-title-${entry.id}`}
+          >
             {title}
           </h1>
           <p class="type-subheading mt-4 max-w-xl text-muted">{summary}</p>
 
-          {price && (
-            <div class="mt-6">
-              <PriceTag price={price} size="lg" />
-              {price.note && <p class="mt-1.5 text-sm text-muted">{price.note}</p>}
-            </div>
-          )}
+          {
+            price && (
+              <div class="mt-6">
+                <PriceTag price={price} size="lg" />
+                {price.note && (
+                  <p class="mt-1.5 text-sm text-muted">{price.note}</p>
+                )}
+              </div>
+            )
+          }
 
-          {schedule && (
-            <p class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">
-              <FiClock className="h-4 w-4 text-secondary-ink" aria-hidden="true" />
-              {schedule}
-            </p>
-          )}
+          {
+            schedule && (
+              <p class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink">
+                <FiClock
+                  className="h-4 w-4 text-secondary-ink"
+                  aria-hidden="true"
+                />
+                {schedule}
+              </p>
+            )
+          }
 
-          <ContactActions class="mt-7" label="Reservar por WhatsApp" message={message} showNumber />
+          <ContactActions
+            class="mt-7"
+            label="Reservar por WhatsApp"
+            message={message}
+            showNumber
+          />
         </div>
       </div>
     </header>
 
-    <div class="container-x section-y grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
-      <div class="prose prose-slate max-w-[68ch] dark:prose-invert prose-headings:tracking-tight prose-a:text-primary-ink">
+    <div
+      class="container-x section-y grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16"
+    >
+      <div
+        class="prose prose-slate max-w-[68ch] dark:prose-invert prose-headings:tracking-tight prose-a:text-primary-ink"
+      >
         <Content />
       </div>
 
@@ -93,21 +141,28 @@ const message = `Hola Lugo Vid, quiero información del servicio: ${title}`;
             {price?.tariff && (
               <div>
                 <h2 class="text-base font-bold text-ink">Precio por tamaño</h2>
-                <SizePriceTable tariff={price.tariff} unit={price.unit} class="mt-4" />
+                <SizePriceTable
+                  tariff={price.tariff}
+                  unit={price.unit}
+                  class="mt-4"
+                />
               </div>
             )}
             {includes.length > 0 && (
-            <div>
-            <h2 class="text-base font-bold text-ink">Incluye</h2>
-            <ul class="mt-4 space-y-3">
-              {includes.map((item) => (
-                <li class="flex items-start gap-2.5 text-sm text-ink/85">
-                  <FiCheck className="mt-0.5 h-4 w-4 shrink-0 text-secondary-ink" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            </div>
+              <div>
+                <h2 class="text-base font-bold text-ink">Incluye</h2>
+                <ul class="mt-4 space-y-3">
+                  {includes.map((item) => (
+                    <li class="flex items-start gap-2.5 text-sm text-ink/85">
+                      <FiCheck
+                        className="mt-0.5 h-4 w-4 shrink-0 text-secondary-ink"
+                        aria-hidden="true"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </aside>
         )
@@ -128,7 +183,7 @@ const message = `Hola Lugo Vid, quiero información del servicio: ${title}`;
     </div>
   </article>
 
-  {
+  <!-- {
     price && quotable && (
       <section class="section-y bg-canvas-alt" id="cotizador">
         <div class="container-x">
@@ -139,13 +194,17 @@ const message = `Hola Lugo Vid, quiero información del servicio: ${title}`;
         </div>
       </section>
     )
-  }
+  } -->
 
   {
     others.length > 0 && (
       <section class="section-y bg-canvas">
         <div class="container-x">
-          <CardCarousel title="Otros servicios" href="/servicios" hrefLabel="Ver todos">
+          <CardCarousel
+            title="Otros servicios"
+            href="/servicios"
+            hrefLabel="Ver todos"
+          >
             {others.map((s) => (
               <div class="swiper-slide">
                 <ServiceCard entry={s} />
