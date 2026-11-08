@@ -26,21 +26,10 @@ const modules = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-/** Turns `image-name.jpg` into `Image name`. */
-const toLabel = (path: string) =>
-  path
-    .split("/")
-    .pop()!
-    .replace(/\.(jpe?g|png|webp|avif)/gi, "")
-    .replace(/[-_]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/^./, (c) => c.toUpperCase());
-
 const images = Object.entries(modules)
   .filter(([path]) => path.includes(`/assets/${name}/`) || path.includes(`/${name}/`))
   .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, mod]) => ({ src: mod.default, label: toLabel(path) }));
+  .map(([, mod]) => ({ src: mod.default }));
 
 const galleryId = `pswp-${name.replace(/[^a-zA-Z0-9]/g, "-").toLowerCase()}`;
 
@@ -82,15 +71,14 @@ const mosaicSpans = [
           layout === "mosaic" ? "grid-cols-2 md:grid-cols-6" : "grid-cols-2 md:grid-cols-3",
         ]}
       >
-        {images.map(({ src, label }, i) => (
+        {images.map(({ src }, i) => (
           <a
             href={src.src}
             data-pswp-width={src.width}
             data-pswp-height={src.height}
-            data-pswp-caption={label}
             target="_blank"
             rel="noreferrer"
-            aria-label={label}
+            aria-label={title ? `${title} - Foto ${i + 1}` : `Ver foto ${i + 1}`}
             class:list={[
               "group relative block overflow-hidden rounded-2xl bg-panel-alt shadow-e1 transition-all duration-300 hover:shadow-lg focus-visible:outline-offset-4",
               layout === "mosaic"
@@ -101,7 +89,7 @@ const mosaicSpans = [
           >
             <Image
               src={src}
-              alt={label}
+              alt={title ? `${title} - Foto ${i + 1}` : "Foto de galería"}
               widths={[400, 800, 1200]}
               sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 92vw"
               loading={i < 2 ? "eager" : "lazy"}
@@ -114,10 +102,9 @@ const mosaicSpans = [
               aria-hidden="true"
             />
             <span
-              class="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between gap-3 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+              class="pointer-events-none absolute bottom-3 right-4 flex items-center justify-end translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
               aria-hidden="true"
             >
-              <span class="type-label text-white font-medium">{label}</span>
               <FiMaximize2 className="h-4 w-4 shrink-0 text-white" />
             </span>
           </a>
@@ -146,23 +133,6 @@ const mosaicSpans = [
           pswpModule: () => import("photoswipe"),
         });
 
-        lb.on("uiRegister", () => {
-          lb.pswp?.ui?.registerElement({
-            name: "caption",
-            order: 9,
-            isButton: false,
-            appendTo: "root",
-            html: "",
-            onInit: (el, pswp) => {
-              el.classList.add("pswp-caption");
-              pswp.on("change", () => {
-                el.textContent =
-                  pswp.currSlide?.data.element?.dataset.pswpCaption ?? "";
-              });
-            },
-          });
-        });
-
         lb.init();
         lightboxes.push(lb);
       });
@@ -176,19 +146,3 @@ const mosaicSpans = [
   document.addEventListener("astro:page-load", initGalleries);
   document.addEventListener("astro:before-swap", destroyGalleries);
 </script>
-
-<style is:global>
-  .pswp-caption {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: min(40rem, 90vw);
-    text-align: center;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: rgb(255 255 255 / 0.9);
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.8);
-  }
-</style>
