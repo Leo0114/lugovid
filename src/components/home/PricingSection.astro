@@ -6,7 +6,7 @@
  */
 import { FaPaw } from "react-icons/fa";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
-import { getEventos, getServicios } from "@/lib/content";
+import { getEventos, getAllServicios } from "@/lib/content";
 import { formatMXN } from "@/lib/pricing";
 import { ICONS, TONES } from "@/lib/icons";
 import { waLink } from "@/lib/contact";
@@ -30,7 +30,7 @@ const {
   class: className = "",
 } = Astro.props;
 
-const priced = (await getServicios()).filter((s) => s.data.price);
+const priced = (await getAllServicios()).filter((s) => s.data.price);
 const events = (await getEventos()).filter((e) => e.data.price);
 
 const featured = priced.find((s) => s.id === featuredId) ?? priced[0];
@@ -77,9 +77,13 @@ const quoteExternal = /^https?:/.test(quote);
                 Cotizar
                 <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
-              <a href={`/servicios/${featured.id}`} class="text-sm font-semibold text-white/85 underline hover:text-white">
-                Ver detalles
-              </a>
+              {
+                featured.data.active !== false && (
+                  <a href={`/servicios/${featured.id}`} class="text-sm font-semibold text-white/85 underline hover:text-white">
+                    Ver detalles
+                  </a>
+                )
+              }
             </div>
           </article>
 
@@ -88,29 +92,47 @@ const quoteExternal = /^https?:/.test(quote);
               rest.map((s) => {
                 const p = s.data.price!;
                 const Icon = ICONS[s.data.icon];
+                const isActive = s.data.active !== false;
                 return (
                   <li>
-                    <a
-                      href={`/servicios/${s.id}`}
-                      class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-panel-alt md:px-6 md:py-5"
-                    >
-                      <span class:list={["flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", TONES[s.data.tone]]}>
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span class="min-w-0 flex-1">
-                        <span class="block font-semibold text-ink">{s.data.title}</span>
-                        {p.note && <span class="block truncate text-[13px] text-muted">{p.note}</span>}
-                      </span>
-                      <span class="shrink-0 text-right">
-                        {p.from && <span class="block text-[11px] text-muted">Desde</span>}
-                        <span class="text-lg font-bold tabular-nums text-ink">{formatMXN(p.amount)}</span>
-                        <span class="text-[13px] text-muted"> / {p.unit}</span>
-                      </span>
-                      <FiArrowUpRight
-                        className="hidden h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-ink sm:block"
-                        aria-hidden="true"
-                      />
-                    </a>
+                    {isActive ? (
+                      <a
+                        href={`/servicios/${s.id}`}
+                        class="group flex items-center gap-4 px-5 py-4 transition-colors hover:bg-panel-alt md:px-6 md:py-5"
+                      >
+                        <span class:list={["flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", TONES[s.data.tone]]}>
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block font-semibold text-ink">{s.data.title}</span>
+                          {p.note && <span class="block truncate text-[13px] text-muted">{p.note}</span>}
+                        </span>
+                        <span class="shrink-0 text-right">
+                          {p.from && <span class="block text-[11px] text-muted">Desde</span>}
+                          <span class="text-lg font-bold tabular-nums text-ink">{formatMXN(p.amount)}</span>
+                          <span class="text-[13px] text-muted"> / {p.unit}</span>
+                        </span>
+                        <FiArrowUpRight
+                          className="hidden h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary-ink sm:block"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ) : (
+                      <div class="flex items-center gap-4 px-5 py-4 md:px-6 md:py-5">
+                        <span class:list={["flex h-11 w-11 shrink-0 items-center justify-center rounded-xl", TONES[s.data.tone]]}>
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block font-semibold text-ink">{s.data.title}</span>
+                          {p.note && <span class="block truncate text-[13px] text-muted">{p.note}</span>}
+                        </span>
+                        <span class="shrink-0 text-right">
+                          {p.from && <span class="block text-[11px] text-muted">Desde</span>}
+                          <span class="text-lg font-bold tabular-nums text-ink">{formatMXN(p.amount)}</span>
+                          <span class="text-[13px] text-muted"> / {p.unit}</span>
+                        </span>
+                      </div>
+                    )}
                   </li>
                 );
               })

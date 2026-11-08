@@ -1,6 +1,7 @@
 ---
 title: "Pensión canina"
 summary: "Estancia dentro de casa 100% sin jaulas, supervisión continua, 2 paseos diarios y reportes en video."
+cover: "../../assets/images/servicios/pension.avif"
 badge: "Sin jaulas"
 icon: heart
 tone: secondary
@@ -17,8 +18,8 @@ includes:
   - "2 paseos diarios de 15 min con correa"
   - "Agua purificada y áreas de juego y asoleadero"
   - "Envío continuo de fotos y videos por WhatsApp"
-cover: "../../assets/images/gall/try/735354991_1006978372301416_6753430396223446738_n.jpg"
 coverAlt: "Perrito descansando en pensión dentro de casa"
+gallery: "gall/pension"
 ---
 
 En Lugo Vid tu perro vive unas verdaderas vacaciones familiares. No utilizamos jaulas ni corrales restrictivos: conviven libremente dentro de casa y en nuestras áreas de recreación bajo supervisión atenta las 24 horas del día.

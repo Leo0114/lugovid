@@ -2,11 +2,23 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
 import TermsConsentModal from "../components/interactive/TermsConsentModal";
-import { FaWhatsapp, FaInstagram, FaTiktok, FaFacebookF, FaPhoneAlt, FaMapMarkerAlt, FaClock, FaExternalLinkAlt, FaPaw } from "react-icons/fa";
+import {
+  FaWhatsapp,
+  FaInstagram,
+  FaTiktok,
+  FaFacebookF,
+  FaPhoneAlt,
+  FaMapMarkerAlt,
+  FaClock,
+  FaExternalLinkAlt,
+  FaPaw,
+} from "react-icons/fa";
+import contactImage from "@/assets/images/contacto.avif";
 
 const phone = "312 593 8264";
 const address = "Av. Niños héroes 1275 la oriental, Colima, Mexico, 28046";
-const waHref = "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20comunico%20desde%20la%20p%C3%A1gina%20web%20para%20solicitar%20informaci%C3%B3n";
+const waHref =
+  "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20comunico%20desde%20la%20p%C3%A1gina%20web%20para%20solicitar%20informaci%C3%B3n";
 
 const socialChannels = [
   {
@@ -58,6 +70,8 @@ const socialChannels = [
 >
   <PageHero
     eyebrow="Siempre Conectados"
+    image={contactImage}
+    imageAlt="ContactImage"
     title="Contacto & Redes Sociales"
     subtitle="Estamos a tu disposición en Colima para resolver dudas sobre guardería, pensión, baños y escuela canina."
     description="Escríbenos o visítanos en nuestras instalaciones. Recuerda que para ingresar a pensión o guardería requerimos un día previo de valoración para la seguridad de tu perrito."
@@ -67,7 +81,9 @@ const socialChannels = [
   <section class="section-y bg-canvas-alt relative">
     <div class="container-x">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <p class="type-eyebrow text-secondary-ink flex items-center justify-center gap-2">
+        <p
+          class="type-eyebrow text-secondary-ink flex items-center justify-center gap-2"
+        >
           <FaPaw className="text-xs text-secondary-ink" />
           <span>Nuestros Canales Favoritos</span>
           <FaPaw className="text-xs text-secondary-ink" />
@@ -76,7 +92,8 @@ const socialChannels = [
           ¿Por dónde prefieres hablar con nosotros?
         </h2>
         <p class="type-body text-muted mt-3">
-          Elige la plataforma de tu preferencia o comunícate vía WhatsApp para una respuesta inmediata.
+          Elige la plataforma de tu preferencia o comunícate vía WhatsApp para
+          una respuesta inmediata.
         </p>
       </div>
 
@@ -88,7 +105,9 @@ const socialChannels = [
               <div class="card p-6 md:p-7 flex flex-col justify-between group hover:border-primary/50 transition-all">
                 <div>
                   <div class="flex items-center justify-between mb-4">
-                    <div class={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform ${item.color}`}>
+                    <div
+                      class={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform ${item.color}`}
+                    >
                       <Icon />
                     </div>
                     <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/10 text-primary-ink">
@@ -96,9 +115,7 @@ const socialChannels = [
                     </span>
                   </div>
 
-                  <h3 class="text-xl font-bold text-ink">
-                    {item.name}
-                  </h3>
+                  <h3 class="text-xl font-bold text-ink">{item.name}</h3>
                   <span class="text-xs font-semibold text-secondary-ink block mt-0.5">
                     {item.handle}
                   </span>
@@ -135,25 +152,35 @@ const socialChannels = [
     <div class="container-x">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
         <!-- Location Details Card (5 cols) -->
-        <div class="lg:col-span-5 flex flex-col justify-between p-6 md:p-8 rounded-3xl bg-deep text-white border border-white/10 shadow-xl">
+        <div
+          class="lg:col-span-5 flex flex-col justify-between p-6 md:p-8 rounded-3xl bg-deep text-white border border-white/10 shadow-xl"
+        >
           <div>
-            <div class="flex items-center gap-2 text-secondary-ink font-bold text-xs uppercase tracking-wider mb-3">
+            <div
+              class="flex items-center gap-2 text-secondary-ink font-bold text-xs uppercase tracking-wider mb-3"
+            >
               <FaMapMarkerAlt />
               <span>Nuestras Instalaciones</span>
             </div>
 
-            <h3 class="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+            <h3
+              class="text-2xl font-bold text-white mb-2 flex items-center gap-2"
+            >
               <span>Lugo Vid en Colima, México</span>
               <FaPaw className="text-secondary-ink text-lg shrink-0" />
             </h3>
 
             <p class="text-xs text-white/65 leading-relaxed mb-6">
-              Instalaciones seguras y hogareñas diseñadas para el bienestar animal: áreas de juego, asoleadero, videovigilancia y cuidado 100% libre de jaulas.
+              Instalaciones seguras y hogareñas diseñadas para el bienestar
+              animal: áreas de juego, asoleadero, videovigilancia y cuidado 100%
+              libre de jaulas.
             </p>
 
             <div class="space-y-4 pt-4 border-t border-white/10 text-xs">
               <div class="flex items-start gap-3">
-                <FaMapMarkerAlt className="text-secondary-ink text-base shrink-0 mt-0.5" />
+                <FaMapMarkerAlt
+                  className="text-secondary-ink text-base shrink-0 mt-0.5"
+                />
                 <div>
                   <span class="font-bold text-white block">Dirección:</span>
                   <p class="text-white/75 mt-0.5">{address}</p>
@@ -161,18 +188,28 @@ const socialChannels = [
               </div>
 
               <div class="flex items-start gap-3">
-                <FaPhoneAlt className="text-primary-ink text-base shrink-0 mt-0.5" />
+                <FaPhoneAlt
+                  className="text-primary-ink text-base shrink-0 mt-0.5"
+                />
                 <div>
-                  <span class="font-bold text-white block">Teléfono / WhatsApp:</span>
+                  <span class="font-bold text-white block"
+                    >Teléfono / WhatsApp:</span
+                  >
                   <p class="text-white/75 mt-0.5">{phone}</p>
                 </div>
               </div>
 
               <div class="flex items-start gap-3">
-                <FaClock className="text-secondary-ink text-base shrink-0 mt-0.5" />
+                <FaClock
+                  className="text-secondary-ink text-base shrink-0 mt-0.5"
+                />
                 <div>
-                  <span class="font-bold text-white block">Horarios de Atención:</span>
-                  <p class="text-white/75 mt-0.5">Lunes a Viernes: 8:00 AM – 7:00 PM</p>
+                  <span class="font-bold text-white block"
+                    >Horarios de Atención:</span
+                  >
+                  <p class="text-white/75 mt-0.5">
+                    Lunes a Viernes: 8:00 AM – 7:00 PM
+                  </p>
                   <p class="text-white/75">Sábados: 8:00 AM – 5:00 PM</p>
                   <p class="text-white/75">Domingos: 10:00 AM – 1:00 PM</p>
                 </div>
@@ -203,15 +240,16 @@ const socialChannels = [
 
         <!-- Google Maps Iframe (7 cols) -->
         <div class="lg:col-span-7 flex flex-col">
-          <div class="relative w-full h-full min-h-[420px] rounded-3xl overflow-hidden border border-line shadow-xl bg-panel-alt">
+          <div
+            class="relative w-full h-full min-h-[420px] rounded-3xl overflow-hidden border border-line shadow-xl bg-panel-alt"
+          >
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.045874013869!2d-103.7038605!3d19.2368324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842551005543eb79%3A0xac567cd63fd16631!2sLugoVID!5e0!3m2!1ses-419!2smx!4v1791473037030!5m2!1ses-419!2smx"
               class="w-full h-full min-h-[420px] border-0"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
-              title="Ubicación de Lugo Vid en Google Maps"
-            ></iframe>
+              title="Ubicación de Lugo Vid en Google Maps"></iframe>
           </div>
         </div>
       </div>

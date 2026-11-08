@@ -16,8 +16,9 @@ includes:
   - "Manejo con correa y refuerzo positivo"
   - "Hidratación con agua purificada"
   - "Envío de fotos y reporte de actividad"
-cover: "../../assets/images/gall/try/736053898_1006977862301467_7752525118179817311_n.jpg"
+cover: "../../assets/images/servicios/paseo.avif"
 coverAlt: "Perrito paseando feliz"
+gallery: "gall/paseo"
 ---
 
 El ejercicio regular es esencial para reducir el estrés, la ansiedad por separación y los problemas de conducta en el hogar. En Lugo Vid diseñamos paseos seguros adaptados a la condición física y edad de tu compañero.

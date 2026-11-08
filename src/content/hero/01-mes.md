@@ -2,7 +2,7 @@
 title: "Escuela Canina: educación y sana convivencia"
 text: "Programa continuo de 5 fines de semana enfocado en socialización, hábitos y estructura positiva libre de jaulas."
 tag: "Nuevo programa"
-cover: "../../assets/images/placeholder.jpg"
+cover: "../../assets/images/hero1.avif"
 coverAlt: "Escuela canina Lugo Vid Colima"
 cta:
   label: "Conocer escuela"

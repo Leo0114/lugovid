@@ -1,6 +1,7 @@
 ---
 title: "Transporte puerta a puerta"
 summary: "Servicio de traslado seguro y cómodo para recoger y entregar a tu perrito en tu domicilio en la zona metropolitana de Colima."
+cover: "../../assets/images/servicios/transporte.avif"
 badge: "Taxi canino"
 icon: car
 tone: accent

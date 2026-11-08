@@ -44,6 +44,7 @@ const servicios = defineCollection({
       title: z.string(),
       /** One line for cards. Long copy goes in the markdown body. */
       summary: z.string().max(140),
+      active: z.boolean().default(true),
       badge: z.string().optional(),
       icon: z.enum(ICON_NAMES).default("paw"),
       tone: z.enum(TONE_NAMES).default("primary"),
@@ -69,7 +70,9 @@ const eventos = defineCollection({
       summary: z.string().max(140),
       /** Toggle off to hide the event everywhere without deleting it. */
       active: z.boolean().default(true),
-      frequency: z.enum(["semanal", "mensual", "anual", "unico"]).default("unico"),
+      frequency: z
+        .enum(["semanal", "mensual", "anual", "unico"])
+        .default("unico"),
       /** Human-readable "when": "Sábados 10:00 – 13:00", "Último domingo del mes"… */
       when: z.string(),
       /** Optional exact date; one-off events past this date hide themselves. */

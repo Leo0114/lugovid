@@ -6,6 +6,7 @@ icon: paw
 tone: rose
 order: 6
 featured: true
+active: false
 schedule: "Sábados y eventos especiales · 11:00 a 14:00"
 price:
   amount: 150
@@ -16,7 +17,7 @@ includes:
   - "Juegos de pelota y túneles de destreza"
   - "Asoleadero para descansar y secarse al sol"
   - "Supervisión cercana del equipo de cuidadores"
-cover: "../../assets/images/gall/try/736879167_1006977965634790_3702154388498350641_n.jpg"
+cover: "../../assets/images/contacto.avif"
 coverAlt: "Perritos en la alberca de Lugo Vid"
 ---
 

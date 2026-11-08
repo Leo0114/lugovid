@@ -14,7 +14,10 @@ const isUpcoming = (entry: CollectionEntry<"eventos">) => {
 const isValid = (entry: CollectionEntry<"ofertas">) =>
   !entry.data.validUntil || entry.data.validUntil >= new Date();
 
-export const getServicios = async () => (await getCollection("servicios")).sort(byOrder);
+export const getAllServicios = async () => (await getCollection("servicios")).sort(byOrder);
+
+export const getServicios = async () =>
+  (await getCollection("servicios", (s) => s.data.active !== false)).sort(byOrder);
 
 export const getEventos = async () =>
   (await getCollection("eventos", (e) => e.data.active && isUpcoming(e))).sort(byOrder);

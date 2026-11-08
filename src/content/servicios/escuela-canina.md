@@ -5,6 +5,7 @@ badge: "Nuevo programa"
 icon: bone
 tone: primary
 order: 5
+active: false
 featured: true
 schedule: "Sábados y Domingos · 10 sesiones totales"
 price:
@@ -18,7 +19,7 @@ includes:
   - "Socialización real en grupos controlados"
   - "Estructura, rutinas y adaptación sin jaulas"
   - "Asesoría continua para la familia en casa"
-cover: "../../assets/images/gall/try/735439278_1006978195634767_3881777385582859827_n.jpg"
+cover: "../../assets/images/contacto.avif"
 coverAlt: "Educación y socialización canina Lugo Vid"
 ---
 

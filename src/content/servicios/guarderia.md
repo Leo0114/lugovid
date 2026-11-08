@@ -1,6 +1,7 @@
 ---
 title: "Guardería canina"
 summary: "Estancia diurna de hasta 9h sin jaulas, 1 paseo de 15 min, juegos supervisados y fotos por WhatsApp."
+cover: "../../assets/images/servicios/guarderia.avif"
 badge: "Hasta 9 horas"
 icon: dog
 tone: primary
@@ -17,9 +18,8 @@ includes:
   - "Juego y convivencia controlada con otros perritos"
   - "Áreas de juego, asoleadero y agua purificada"
   - "Reportes continuos con fotos y videos por WhatsApp"
-cover: "../../assets/images/gall/try/734254233_1006977762301477_2417320707885566799_n.jpg"
 coverAlt: "Perritos jugando en la guardería Lugo Vid"
-gallery: "gall/try"
+gallery: "gall/guarderia"
 ---
 
 Nuestra guardería es la solución perfecta para que tu perrito no pase el día solo, aburrido o con ansiedad en casa. En un ambiente hogareño y seguro, socializa con perritos de temperamento compatible bajo supervisión permanente.

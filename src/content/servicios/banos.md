@@ -1,6 +1,7 @@
 ---
 title: "Baños y grooming"
 summary: "Baño relajante con shampoo, mascarilla facial, humectante de almohadillas, corte de uñas y secado con amor."
+cover: "../../assets/images/servicios/baños.avif"
 badge: "Lunes 30% OFF"
 icon: shower
 tone: sky
@@ -17,7 +18,6 @@ includes:
   - "Limpieza de oídos y corte de uñas"
   - "Cepillado de 15 min y spray dental anti sarro"
   - "Perfume hipoalergénico y lavado de collar o pechera"
-gallery: "gall/try"
 ---
 
 Consentimos a tu perrito con una sesión de spa y estética higiénica con manejo paciente, respetuoso y libre de estrés. Tratamos a cada mascota con cuidado y empatía en cada etapa del baño y secado.
