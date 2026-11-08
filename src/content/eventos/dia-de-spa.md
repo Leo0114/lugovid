@@ -3,6 +3,7 @@ title: "Día de spa mensual"
 summary: "Jornada de relajación con aromaterapia, masajes desestresantes, mascarilla facial canina y baño completo de burbujas."
 active: true
 frequency: mensual
+cover: "../../assets/images/eventos/spa.avif"
 when: "Primer domingo del mes"
 badge: "Mensual"
 icon: shower

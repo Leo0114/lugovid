@@ -18,7 +18,7 @@ highlights:
   - "Pastel especial apto para perritos"
   - "Fotografía digital conmemorativa"
   - "Juegos grupales y dinámica festiva"
-cover: "../../assets/images/gall/try/734254233_1006977762301477_2417320707885566799_n.jpg"
+cover: "../../assets/images/eventos/cumple.avif"
 coverAlt: "Fiesta de cumpleaños perruna en Lugo Vid"
 ---
 

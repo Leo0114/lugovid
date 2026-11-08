@@ -5,7 +5,7 @@ active: true
 weekly: false
 price: "Gratis"
 priceNote: "En estancias de 3+ noches"
-cover: "../../assets/images/gall/try/735354991_1006978372301416_6753430396223446738_n.jpg"
+cover: "../../assets/images/promos/baño.avif"
 coverAlt: "Baño de cortesía en pensión canina Lugo Vid"
 order: 2
 ---

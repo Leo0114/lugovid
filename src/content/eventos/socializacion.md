@@ -18,7 +18,7 @@ highlights:
   - "Grupos filtrados por tamaño y energía"
   - "Corrección positiva y lectura de señales"
   - "Ambiente seguro dentro de casa y patio"
-cover: "../../assets/images/gall/try/735439278_1006978195634767_3881777385582859827_n.jpg"
+cover: "../../assets/images/eventos/social.webp"
 coverAlt: "Perrito en sesión de socialización en Lugo Vid"
 ---
 

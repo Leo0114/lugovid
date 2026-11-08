@@ -14,7 +14,7 @@ highlights:
   - "Concurso de disfraces amigables con el perro"
   - "Premios para los atuendos más creativos"
   - "Golosinas y galletas temáticas naturales"
-cover: "../../assets/images/gall/try/735354991_1006978372301416_6753430396223446738_n.jpg"
+cover: "../../assets/images/eventos/halloween.avif"
 coverAlt: "Perritos disfrazados en Lugo Vid"
 ---
 

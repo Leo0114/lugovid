@@ -11,6 +11,7 @@ import TermsConsentModal from "@/components/interactive/TermsConsentModal";
 import { FiChevronDown } from "react-icons/fi";
 import { getServicios } from "@/lib/content";
 import { waLink, TEL_HREF, PHONE_DISPLAY } from "@/lib/contact";
+import serviImage from "@/assets/images/servi.avif";
 
 const servicios = await getServicios();
 
@@ -40,6 +41,8 @@ const faqs = [
 >
   <PageHero
     title="Servicios pensados para su felicidad"
+    image={serviImage}
+    imageAlt="Servicos image"
     description="Pensión hogareña 100% sin jaulas, guardería diurna, grooming profesional, paseos y escuela canina con amor y dedicación en Colima."
   >
     <ContactActions

@@ -18,9 +18,9 @@ highlights:
   - "Circuito de habilidades y juegos acuáticos"
   - "Snacks y paletas heladas caninas naturales"
   - "Regalos de patrocinadores y fotos pro"
-cover: "../../assets/images/gall/try/736053898_1006977862301467_7752525118179817311_n.jpg"
+cover: "../../assets/images/eventos/summer.avif"
 coverAlt: "Summer Fest canino en Lugo Vid"
-gallery: "gall/try"
+gallery: "gall/summer"
 ---
 
 Nuestro evento más esperado del año. Un día completo de diversión estival diseñado para que familias y perritos compartan una experiencia inolvidable.

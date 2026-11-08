@@ -9,9 +9,9 @@ import ContactActions from "@/components/ui/ContactActions.astro";
 import OffersCarousel from "@/components/sliders/OffersCarousel.astro";
 import { getEventos } from "@/lib/content";
 import { waLink, TEL_HREF } from "@/lib/contact";
+import eventoImage from "@/assets/images/eventos.avif";
 
 const eventos = await getEventos();
-
 ---
 
 <Layout
@@ -20,11 +20,21 @@ const eventos = await getEventos();
 >
   <PageHero
     title="Eventos para perritos felices"
+    image={eventoImage}
+    imageAlt="Perritos Felices en eventos"
     description="Actividades recreativas, pool days sabatinos, tardes de socialización y celebraciones especiales diseñadas para la convivencia segura y divertida de tu mascota en Colima."
   >
     <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-      <ContactActions label="Preguntar por un evento" message="Hola Lugo Vid, quiero información sobre sus próximos eventos" surface="image" />
-      <a href="#ofertas" class="text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">Ver ofertas</a>
+      <ContactActions
+        label="Preguntar por un evento"
+        message="Hola Lugo Vid, quiero información sobre sus próximos eventos"
+        surface="image"
+      />
+      <a
+        href="#ofertas"
+        class="text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+        >Ver ofertas</a
+      >
     </div>
   </PageHero>
 
@@ -37,9 +47,14 @@ const eventos = await getEventos();
           <div class="mx-auto max-w-xl text-center">
             <h2 class="type-title text-ink">Estamos preparando lo que sigue</h2>
             <p class="type-body mt-3 text-muted">
-              Ahora mismo no hay eventos activos. Escríbenos y te avisamos del próximo.
+              Ahora mismo no hay eventos activos. Escríbenos y te avisamos del
+              próximo.
             </p>
-            <ContactActions class="mt-6 justify-center" label="Avísenme" message="Hola Lugo Vid, ¿cuándo es su próximo evento?" />
+            <ContactActions
+              class="mt-6 justify-center"
+              label="Avísenme"
+              message="Hola Lugo Vid, ¿cuándo es su próximo evento?"
+            />
           </div>
         )
       }
@@ -54,8 +69,12 @@ const eventos = await getEventos();
 
   <section class="section-y bg-canvas-alt">
     <div class="container-x">
-      <SectionHeader title="Así se viven" description="Convivencia real, juegos supervisados y momentos espontáneos de diversión canina." class="mb-10" />
-      <Gallery name="gall/try" layout="mosaic" />
+      <SectionHeader
+        title="Así se viven"
+        description="Convivencia real, juegos supervisados y momentos espontáneos de diversión canina."
+        class="mb-10"
+      />
+      <Gallery name="gall/evento" layout="grid" />
     </div>
   </section>
 
@@ -63,7 +82,9 @@ const eventos = await getEventos();
     title="Cupo limitado en cada evento"
     description="Para asegurar la mejor atención y seguridad de cada perrito, nuestros eventos cuentan con cupo limitado. ¡Aparta su lugar por WhatsApp!"
     primaryLabel="Apartar lugar por WhatsApp"
-    primaryHref={waLink("Hola Lugo Vid, deseo apartar el lugar de mi perrito para el próximo evento")}
+    primaryHref={waLink(
+      "Hola Lugo Vid, deseo apartar el lugar de mi perrito para el próximo evento",
+    )}
     primaryExternal={true}
     secondaryLabel="Llamar ahora"
     secondaryHref={TEL_HREF}

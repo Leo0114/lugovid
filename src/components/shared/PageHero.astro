@@ -1,14 +1,4 @@
 ---
-/**
- * Top block of every inner page.
- *
- * By default it sits on the shared photo from `src/constants/media.ts`
- * (change it there once). Pass `image` to use another photo, or
- * `image={false}` for the plain variant on the page canvas.
- *
- * Slotted content (buttons, chips) can read `surface` to pick light-on-dark
- * styles: on a photo the hero is always dark, in both themes.
- */
 import { Image } from "astro:assets";
 import { FaPaw } from "react-icons/fa";
 import { PAGE_HERO_IMAGE, PAGE_HERO_POSITION } from "@/constants/media";

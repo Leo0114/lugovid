@@ -18,9 +18,8 @@ highlights:
   - "Acceso a alberca canina con rampas"
   - "Juguetes acuáticos flotantes"
   - "Supervisión permanente y secado cuidadoso"
-cover: "../../assets/images/gall/try/736879167_1006977965634790_3702154388498350641_n.jpg"
+cover: "../../assets/images/eventos/poolP.avif"
 coverAlt: "Perritos nadando en la alberca de Lugo Vid"
-gallery: "gall/try"
 ---
 
 El calor de Colima se disfruta mejor con un chapuzón entre amigos. Nuestro Pool Day sabatino es la actividad favorita de los perritos enérgicos que aman el agua y el juego al aire libre.
