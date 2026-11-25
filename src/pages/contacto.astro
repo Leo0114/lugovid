@@ -2,6 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
 import TermsConsentModal from "../components/interactive/TermsConsentModal";
+import SectionHeader from "../components/shared/SectionHeader.astro";
+import ManifestoForm from "../components/manifesto/ManifestoForm";
+import { PHONE_DISPLAY, waLink } from "../lib/contact";
 import {
   FaWhatsapp,
   FaInstagram,
@@ -15,10 +18,9 @@ import {
 } from "react-icons/fa";
 import contactImage from "@/assets/images/contacto.avif";
 
-const phone = "312 593 8264";
+const phone = PHONE_DISPLAY;
 const address = "Av. Niños héroes 1275 la oriental, Colima, Mexico, 28046";
-const waHref =
-  "https://wa.me/523125938264?text=Hola%20Lugo%20Vid,%20me%20comunico%20desde%20la%20p%C3%A1gina%20web%20para%20solicitar%20informaci%C3%B3n";
+const waHref = waLink("Hola LugoVID, me comunico desde la página web para solicitar información");
 
 const socialChannels = [
   {
@@ -44,7 +46,7 @@ const socialChannels = [
   {
     name: "TikTok",
     handle: "@lugovid2021",
-    desc: "Videos divertidos, dinámicas de juego en alberca, antes y después de baños y la vida real dentro de Lugo Vid.",
+    desc: "Videos divertidos, dinámicas de juego en alberca, antes y después de baños y la vida real dentro de LugoVID.",
     url: "https://www.tiktok.com/@lugovid2021",
     btnText: "Seguir en TikTok",
     icon: FaTiktok,
@@ -53,9 +55,9 @@ const socialChannels = [
   },
   {
     name: "Facebook",
-    handle: "Lugovid",
+    handle: "LugoVID",
     desc: "Promociones especiales, avisos de temporada, recomendaciones de cuidado canino y comunicación con la comunidad.",
-    url: "https://www.facebook.com/p/Lugovid-100089677875237/",
+    url: "https://www.facebook.com/p/LugoVID-100089677875237/",
     btnText: "Ir a Facebook",
     icon: FaFacebookF,
     color: "bg-secondary text-white",
@@ -65,17 +67,35 @@ const socialChannels = [
 ---
 
 <Layout
-  title="Contacto & Ubicación | Lugo Vid Guardería Canina Colima"
-  description="Conéctate con Lugo Vid en WhatsApp, Instagram, TikTok y Facebook. Visítanos en Av. Niños héroes 1275 la oriental, Colima."
+  title="Contacto & Ubicación | LugoVID Guardería Canina Colima"
+  description="Conéctate con LugoVID en WhatsApp, Instagram, TikTok y Facebook. Visítanos en Av. Niños héroes 1275 la oriental, Colima."
 >
   <PageHero
     eyebrow="Siempre Conectados"
     image={contactImage}
     imageAlt="ContactImage"
     title="Contacto & Redes Sociales"
-    subtitle="Estamos a tu disposición en Colima para resolver dudas sobre guardería, pensión, baños y escuela canina."
+    subtitle="Estamos a tu disposición en Colima para resolver dudas sobre guardería, pensión, baños, transporte y productos para su cuidado."
     description="Escríbenos o visítanos en nuestras instalaciones. Recuerda que para ingresar a pensión o guardería requerimos un día previo de valoración para la seguridad de tu perrito."
   />
+
+  <!-- Manifesto form: first thing after the hero, before the social channels. -->
+  <section class="section-y scroll-mt-16 bg-canvas" id="manifiesto-form">
+    <div class="container-x">
+      <SectionHeader
+        align="center"
+        title="Manifiesto de responsabilidad"
+        description="Completa los datos de tu perrito y firma con el dedo o el mouse."
+        class="mb-6"
+      />
+      <p class="mx-auto mb-10 max-w-2xl text-center text-sm leading-relaxed text-muted md:mb-12">
+        Antes de firmar, lee las 11 cláusulas en{" "}
+        <a href="/terminos#manifiesto" class="font-semibold text-primary-ink underline underline-offset-4">
+          Términos y condiciones</a>.
+      </p>
+      <ManifestoForm client:visible />
+    </div>
+  </section>
 
   <!-- Main Social Media Channels Showcase (Primary Focus) -->
   <section class="section-y bg-canvas-alt relative">
@@ -166,7 +186,7 @@ const socialChannels = [
             <h3
               class="text-2xl font-bold text-white mb-2 flex items-center gap-2"
             >
-              <span>Lugo Vid en Colima, México</span>
+              <span>LugoVID en Colima, México</span>
               <FaPaw className="text-secondary-ink text-lg shrink-0" />
             </h3>
 
@@ -249,7 +269,7 @@ const socialChannels = [
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
-              title="Ubicación de Lugo Vid en Google Maps"></iframe>
+              title="Ubicación de LugoVID en Google Maps"></iframe>
           </div>
         </div>
       </div>

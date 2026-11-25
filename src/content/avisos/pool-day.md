@@ -1,5 +1,5 @@
 ---
-text: "¡Este sábado tenemos Pool Day en Lugo Vid! Aparta el lugar de tu perrito por WhatsApp."
+text: "¡Este sábado tenemos Pool Day en LugoVID! Aparta el lugar de tu perrito por WhatsApp."
 tone: promo
 active: false
 link:

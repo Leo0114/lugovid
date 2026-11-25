@@ -8,6 +8,7 @@ import PillarGrid from "../components/shared/PillarGrid.astro";
 import SectionHeader from "../components/shared/SectionHeader.astro";
 import HeroSlider from "../components/sliders/HeroSlider.astro";
 import HomeIntro from "../components/home/HomeIntro.astro";
+import CareShopSection from "../components/home/CareShopSection.astro";
 import EventsCarousel from "../components/sliders/EventsCarousel.astro";
 import OffersCarousel from "../components/sliders/OffersCarousel.astro";
 import ServiceCard from "../components/cards/ServiceCard.astro";
@@ -43,7 +44,7 @@ const pillars = [
 ---
 
 <Layout
-  title="Lugo Vid | Guardería Canina, Pensión & Diversión en Colima"
+  title="LugoVID | Guardería Canina, Pensión & Diversión en Colima"
   description="Pensión canina, guardería, paseos, baños, transporte y mucha diversión en Colima. Cuidamos a tu perrito como en casa. WhatsApp: 312 593 8264"
 >
   <HeroSlider />
@@ -56,7 +57,7 @@ const pillars = [
       >
         <SectionHeader
           title="Todo lo que tu perrito necesita"
-          description="Pensión, guardería de día, baños con spa, paseos y escuela canina con atención personalizada."
+          description="Pensión, guardería de día, baños por cita, paseos y transporte desde $50 por viaje, con atención personalizada y sin jaulas."
         />
         <a
           href="/servicios"
@@ -92,7 +93,9 @@ const pillars = [
     </div>
   </section>
 
-  <PricingSection class="bg-canvas" />
+  <CareShopSection class="bg-canvas" />
+
+  <PricingSection class="bg-canvas-alt" />
 
   <!-- <section class="section-y scroll-mt-20 bg-canvas-alt" id="cotizador">
     <div class="container-x">
@@ -148,7 +151,7 @@ const pillars = [
     description="Escríbenos por WhatsApp para agendar su día de valoración o apartar su estancia en Av. Niños Héroes 1275, Colima."
     primaryLabel="Escríbenos por WhatsApp"
     primaryHref={waLink(
-      "Hola Lugo Vid, quiero conocer más sobre sus servicios",
+      "Hola LugoVID, quiero conocer más sobre sus servicios",
     )}
     primaryExternal={true}
     secondaryLabel="Cómo llegar"

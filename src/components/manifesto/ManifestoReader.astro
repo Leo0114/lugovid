@@ -1,0 +1,81 @@
+---
+/**
+ * The manifesto (src/constants/manifesto.ts) as a readable document.
+ * Server-rendered: no JS. Blanks show what the form below will fill in.
+ */
+import { MANIFESTO_CLAUSES, MANIFESTO_FOOTER } from "@/constants/manifesto";
+import { FIELD_LABELS, clauseBody, segmentClause } from "@/lib/manifesto/document";
+
+const clauses = MANIFESTO_CLAUSES.map((c) => ({
+  ...c,
+  anchor: `clausula-${c.number}`,
+  segments: segmentClause(clauseBody(c.text)),
+}));
+---
+
+<div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+  <nav aria-label="Cláusulas del manifiesto" class="hidden lg:sticky lg:top-28 lg:block">
+    <p class="mb-3 px-3 text-[13px] font-semibold text-muted">{clauses.length} cláusulas</p>
+    <ol class="space-y-0.5">
+      {
+        clauses.map((c) => (
+          <li>
+            <a
+              href={`#${c.anchor}`}
+              class="flex items-baseline gap-3 rounded-xl px-3 py-2 text-sm text-ink transition-colors hover:bg-panel"
+            >
+              <span class="w-5 shrink-0 text-right text-[13px] font-semibold tabular-nums text-muted">{c.number}</span>
+              {c.heading}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <article class="rounded-3xl bg-panel p-6 shadow-e2 ring-1 ring-line sm:p-10 lg:p-12">
+    <header class="border-b border-line pb-6">
+      <h2 class="type-heading text-balance text-ink">Manifiesto de responsabilidad</h2>
+      <p class="mt-2 max-w-[62ch] text-sm leading-relaxed text-muted">
+        Al inscribir a tu perro en LugoVID aceptas estas cláusulas. Los espacios
+        <span class="blank">subrayados</span> se llenan con tus datos en el formulario de <a href="/contacto#manifiesto-form" class="font-semibold text-primary-ink underline underline-offset-4">contacto</a>.
+      </p>
+    </header>
+
+    <ol class="mt-2 divide-y divide-line">
+      {
+        clauses.map((c) => (
+          <li id={c.anchor} class="scroll-mt-28 py-6">
+            <h3 class="flex items-baseline gap-3 text-base font-bold text-ink">
+              <span class="text-sm tabular-nums text-primary-ink">{c.number}.</span>
+              {c.heading}
+            </h3>
+            <p class="mt-2 max-w-[70ch] whitespace-pre-line text-[15px] leading-relaxed text-ink/85">
+              {c.segments.map((s) =>
+                s.kind === "text" ? s.value : <span class="blank">{FIELD_LABELS[s.key]}</span>,
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <footer class="mt-2 flex flex-col gap-1 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:justify-between">
+      <span>{MANIFESTO_FOOTER.directorName} · Dirección general</span>
+      <span>{MANIFESTO_FOOTER.contact.address} · {MANIFESTO_FOOTER.contact.phone}</span>
+    </footer>
+  </article>
+</div>
+
+<style>
+  /* A blank on a paper form: the label sits on a dotted line. */
+  .blank {
+    padding-inline: 0.2em;
+    color: var(--color-primary-ink);
+    font-weight: 600;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.3em;
+    white-space: nowrap;
+  }
+</style>

@@ -1,8 +1,9 @@
 ---
 /**
  * First block of the home page. Slides come from `src/content/hero/*.md`;
- * toggle `active: false` to hide one. A `href: whatsapp` opens a chat
- * prefilled with the slide title.
+ * toggle `active: false` to hide one. `href: whatsapp` opens a chat
+ * prefilled with the slide title; `href: whatsapp-grupo` opens the
+ * promotions group from src/constants/lugoVID.ts.
  */
 import { Image } from "astro:assets";
 import "swiper/css";
@@ -10,7 +11,7 @@ import "swiper/css/effect-fade";
 import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { getHeroSlides } from "@/lib/content";
-import { waLink } from "@/lib/contact";
+import { PROMOS_GROUP_URL, waLink } from "@/lib/contact";
 
 interface Props {
   /** Milliseconds each slide stays before advancing. */
@@ -20,10 +21,11 @@ interface Props {
 const { delay = 6500 } = Astro.props;
 const slides = await getHeroSlides();
 
-const resolve = (href: string, title: string) =>
-  href === "whatsapp"
-    ? { href: waLink(`Hola Lugo Vid, vi en la página: ${title}`), external: true }
-    : { href, external: /^https?:/.test(href) };
+const resolve = (href: string, title: string) => {
+  if (href === "whatsapp") return { href: waLink(`Hola LugoVID, vi en la página: ${title}`), external: true, whatsapp: true };
+  if (href === "whatsapp-grupo") return { href: PROMOS_GROUP_URL, external: true, whatsapp: true };
+  return { href, external: /^https?:/.test(href), whatsapp: false };
+};
 ---
 
 {
@@ -85,7 +87,7 @@ const resolve = (href: string, title: string) =>
                           {...(alt.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           class="press inline-flex h-12 max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-white/10 px-5 text-[15px] font-semibold text-white ring-1 ring-white/30 backdrop-blur-md transition-colors hover:bg-white/20 sm:px-6"
                         >
-                          {secondary.href === "whatsapp" && <FaWhatsapp className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />}
+                          {alt.whatsapp && <FaWhatsapp className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />}
                           {secondary.label}
                         </a>
                       )}

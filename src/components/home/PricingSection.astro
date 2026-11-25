@@ -6,7 +6,7 @@
  */
 import { FaPaw } from "react-icons/fa";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
-import { getEventos, getAllServicios } from "@/lib/content";
+import { getEventos, getServicios } from "@/lib/content";
 import { formatMXN } from "@/lib/pricing";
 import { ICONS, TONES } from "@/lib/icons";
 import { waLink } from "@/lib/contact";
@@ -30,13 +30,14 @@ const {
   class: className = "",
 } = Astro.props;
 
-const priced = (await getAllServicios()).filter((s) => s.data.price);
+// Only active services: a hidden service must not advertise a price.
+const priced = (await getServicios()).filter((s) => s.data.price);
 const events = (await getEventos()).filter((e) => e.data.price);
 
 const featured = priced.find((s) => s.id === featuredId) ?? priced[0];
 const rest = priced.filter((s) => s !== featured);
 const fp = featured?.data.price;
-const quote = quoteHref ?? (featured ? waLink(`Hola Lugo Vid, quiero cotizar: ${featured.data.title}`) : "#");
+const quote = quoteHref ?? (featured ? waLink(`Hola LugoVID, quiero cotizar: ${featured.data.title}`) : "#");
 const quoteExternal = /^https?:/.test(quote);
 ---
 

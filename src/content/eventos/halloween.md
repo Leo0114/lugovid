@@ -9,13 +9,13 @@ icon: gift
 tone: accent
 order: 6
 featured: false
-location: "Instalaciones Lugo Vid"
+location: "Instalaciones LugoVID"
 highlights:
   - "Concurso de disfraces amigables con el perro"
   - "Premios para los atuendos más creativos"
   - "Golosinas y galletas temáticas naturales"
 cover: "../../assets/images/eventos/halloween.avif"
-coverAlt: "Perritos disfrazados en Lugo Vid"
+coverAlt: "Perritos disfrazados en LugoVID"
 ---
 
 Una tarde temática donde la creatividad y el bienestar de los perritos van de la mano. Premiamos los disfraces que respeten la movilidad, visión y confort de cada participante.

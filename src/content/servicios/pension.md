@@ -22,7 +22,7 @@ coverAlt: "Perrito descansando en pensión dentro de casa"
 gallery: "gall/pension"
 ---
 
-En Lugo Vid tu perro vive unas verdaderas vacaciones familiares. No utilizamos jaulas ni corrales restrictivos: conviven libremente dentro de casa y en nuestras áreas de recreación bajo supervisión atenta las 24 horas del día.
+En LugoVID tu perro vive unas verdaderas vacaciones familiares. No utilizamos jaulas ni corrales restrictivos: conviven libremente dentro de casa y en nuestras áreas de recreación bajo supervisión atenta las 24 horas del día.
 
 ## Requisitos obligatorios de ingreso
 

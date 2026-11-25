@@ -20,10 +20,10 @@ interface Props {
 }
 
 const {
-  title = "Lugo Vid | Guardería & Pensión Canina en Colima",
+  title = "LugoVID | Guardería & Pensión Canina en Colima",
   description = "Guardería canina, pensión, paseos, baños, transporte y mucha diversión en Colima. Atención amorosa y profesional para tu mascota.",
   image = "/logo.png",
-  imageAlt = "Lugo Vid, estancia canina en Colima",
+  imageAlt = "LugoVID, estancia canina en Colima",
   type = "website",
   noindex = false,
 } = Astro.props;
@@ -49,7 +49,7 @@ const ogImage = new URL(image, base).href;
       noindex={noindex}
       openGraph={{
         basic: { title, type, image: ogImage, url: canonical },
-        optional: { description, siteName: "Lugo Vid", locale: "es_MX" },
+        optional: { description, siteName: "LugoVID", locale: "es_MX" },
         image: { alt: imageAlt },
       }}
       twitter={{ card: "summary_large_image", title, description, image: ogImage, imageAlt }}

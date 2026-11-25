@@ -1,6 +1,6 @@
 ---
 title: "Summer Fest canino"
-summary: "El festival de verano de Lugo Vid con circuito de obstáculos, albercada gigante, snacks helados y premios."
+summary: "El festival de verano de LugoVID con circuito de obstáculos, albercada gigante, snacks helados y premios."
 active: true
 frequency: anual
 when: "Julio · fecha por confirmar"
@@ -9,7 +9,7 @@ icon: sun
 tone: accent
 order: 5
 featured: true
-location: "Instalaciones Lugo Vid"
+location: "Instalaciones LugoVID"
 price:
   amount: 300
   unit: "perrito"
@@ -19,7 +19,7 @@ highlights:
   - "Snacks y paletas heladas caninas naturales"
   - "Regalos de patrocinadores y fotos pro"
 cover: "../../assets/images/eventos/summer.avif"
-coverAlt: "Summer Fest canino en Lugo Vid"
+coverAlt: "Summer Fest canino en LugoVID"
 gallery: "gall/summer"
 ---
 

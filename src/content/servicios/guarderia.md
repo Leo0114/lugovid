@@ -18,7 +18,7 @@ includes:
   - "Juego y convivencia controlada con otros perritos"
   - "Áreas de juego, asoleadero y agua purificada"
   - "Reportes continuos con fotos y videos por WhatsApp"
-coverAlt: "Perritos jugando en la guardería Lugo Vid"
+coverAlt: "Perritos jugando en la guardería LugoVID"
 gallery: "gall/guarderia"
 ---
 

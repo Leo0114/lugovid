@@ -74,7 +74,7 @@ export default function InteractiveBookingCalc({ services, defaultServiceId }: P
   const plural = (n: number) => pluralUnit(service.unit, n);
 
   const message = [
-    "Hola Lugo Vid, me gustaría reservar:",
+    "Hola LugoVID, me gustaría reservar:",
     `- Perrito: ${dogName.trim() || "Mi mascota"}`,
     `- Servicio: ${service.title}`,
     ...(sizeMatters ? [`- Tamaño: ${size.name} (${size.weight})`] : []),

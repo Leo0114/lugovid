@@ -1,82 +1,83 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageHero from "../components/shared/PageHero.astro";
-import TermsAcceptanceApp from "../components/interactive/TermsAcceptanceApp";
-import SectionHeader from "../components/shared/SectionHeader.astro";
 import CtaSection from "../components/shared/CtaSection.astro";
-import { FaShieldAlt, FaHeart, FaPaw, FaFileContract, FaCheckCircle } from "react-icons/fa";
-import { waLink, TEL_HREF, PHONE_DISPLAY } from "../lib/contact";
+import ManifestoReader from "../components/manifesto/ManifestoReader.astro";
+import { FaHeart, FaWalking, FaClinicMedical, FaClock, FaFileSignature, FaCheckCircle } from "react-icons/fa";
+import { waLink, TEL_HREF, PHONE_DISPLAY, ADDRESS } from "../lib/contact";
 
-const guarantees = [
+// Each point summarises a clause of src/constants/manifesto.ts.
+const highlights = [
   {
     icon: FaHeart,
-    title: "100% Libre de Jaulas",
-    desc: "Ambiente hogareño dentro de casa, con áreas de convivencia, patio y asoleadero seguro.",
+    title: "Libre de jaulas",
+    desc: "Tu perro convive con otros perritos dentro de casa; nunca lo enjaulamos.",
+    clause: 7,
   },
   {
-    icon: FaShieldAlt,
-    title: "Guardería de Valoración",
-    desc: "1 día previo para evaluar temperamento y sociabilidad antes de su primera noche de pensión.",
+    icon: FaWalking,
+    title: "Paseos colectivos",
+    desc: "Paseos de 15 minutos en grupo. Tú decides si acepta o no.",
+    clause: 8,
   },
   {
-    icon: FaCheckCircle,
-    title: "Vacunas y Desparasitación",
-    desc: "Esquema completo y desparasitación vigente (NexGard, Bravecto o Simparica) sin pulgas ni garrapatas.",
+    icon: FaClinicMedical,
+    title: "Emergencias",
+    desc: "Lo llevamos con tu veterinario y avisamos a tus contactos.",
+    clause: 5,
   },
   {
-    icon: FaPaw,
-    title: "Reportes Diarios",
-    desc: "Envío continuo de fotos y videos por WhatsApp para que tengas certeza visual y tranquilidad.",
+    icon: FaClock,
+    title: "Horarios de entrega",
+    desc: "L–V 8:00 a 19:00 · Sáb 8:00 a 17:00 · Dom 10:00 a 13:00.",
+    clause: 10,
   },
 ];
 ---
 
 <Layout
-  title="Términos del Servicio | Lugo Vid Guardería Canina Colima"
-  description="Conoce el pacto de cuidado de Lugo Vid en Colima: requisitos de ingreso, estancia libre de jaulas, horarios, autorización médica y firma digital con comprobante en PDF."
+  title="Términos y condiciones | LugoVID Estancia Canina Colima"
+  description="Lee el manifiesto de responsabilidad de LugoVID en Colima: estancia libre de jaulas, paseos colectivos, emergencias veterinarias y horarios."
 >
   <PageHero
-    eyebrow="Pacto de cuidado y transparencia"
-    title="Términos del Servicio"
-    subtitle="La seguridad y el bienestar de tu perro son nuestra prioridad. Revisa nuestras políticas de cuidado, convivencia y atención médica."
+    title="Términos y condiciones"
+    subtitle="Nuestro manifiesto de responsabilidad. Léelo con calma; para firmarlo, completa tus datos en la página de contacto."
     imageAlt="Perrito feliz corriendo en el pasto"
   >
     <ul class="mt-6 flex flex-wrap gap-2">
       <li class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
-        <FaCheckCircle className="text-[11px] text-secondary" aria-hidden="true" /> Libre de jaulas
+        <FaCheckCircle className="text-[11px] text-secondary" aria-hidden="true" /> 11 cláusulas
       </li>
       <li class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
-        <FaShieldAlt className="text-[11px] text-secondary" aria-hidden="true" /> Protocolo sanitario
-      </li>
-      <li class="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 backdrop-blur-md">
-        <FaFileContract className="text-[11px] text-secondary" aria-hidden="true" /> Firma digital en línea
+        <FaFileSignature className="text-[11px] text-secondary" aria-hidden="true" /> Se firma en contacto
       </li>
     </ul>
-    <a
-      href="#firma"
-      class="btn btn-onPrimary mt-7"
-    >
-      <FaFileContract className="text-sm" aria-hidden="true" />
-      Ir a firmar
+    <a href="#manifiesto" class="btn btn-onPrimary mt-7">
+      Leer el manifiesto
     </a>
   </PageHero>
 
-  <!-- Guarantees Grid -->
-  <section class="bg-canvas py-12 md:py-16">
+  <section class="bg-canvas py-12 md:py-16" aria-label="Lo esencial">
     <div class="container-x">
       <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {
-          guarantees.map((item) => {
+          highlights.map((item) => {
             const Icon = item.icon;
             return (
-              <li class="reveal flex gap-4 rounded-2xl bg-panel p-5 shadow-e1 ring-1 ring-line sm:flex-col sm:gap-0 md:p-6">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg text-primary-ink sm:mb-4 dark:bg-primary/20">
-                  <Icon aria-hidden="true" />
-                </span>
-                <div class="min-w-0">
-                  <h3 class="text-base font-bold text-ink">{item.title}</h3>
-                  <p class="mt-1.5 text-sm leading-relaxed text-muted">{item.desc}</p>
-                </div>
+              <li class="reveal">
+                <a
+                  href={`#clausula-${item.clause}`}
+                  class="lift flex h-full gap-4 rounded-2xl bg-panel p-5 shadow-e1 ring-1 ring-line sm:flex-col sm:gap-0 md:p-6"
+                >
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-lg text-primary-ink sm:mb-4 dark:bg-primary/20">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-base font-bold text-ink">{item.title}</span>
+                    <span class="mt-1.5 block text-sm leading-relaxed text-muted">{item.desc}</span>
+                    <span class="mt-2 block text-[13px] font-semibold text-primary-ink">Cláusula {item.clause}</span>
+                  </span>
+                </a>
               </li>
             );
           })
@@ -85,44 +86,52 @@ const guarantees = [
     </div>
   </section>
 
-  <!-- Main Interactive Terms & Digital Signature Application -->
-  <section class="section-y bg-canvas-alt scroll-mt-16" id="terminos-app">
+  <section class="section-y bg-canvas-alt" id="manifiesto">
     <div class="container-x">
-      <SectionHeader
-        align="center"
-        title="Lee, completa y firma"
-        description="Revisa cada sección, completa los datos de tu perrito y firma con el dedo o el mouse. Al terminar verás tu documento listo para descargar en PDF o enviar por WhatsApp."
-        class="mb-10 md:mb-12"
-      />
-
-      <TermsAcceptanceApp client:load />
+      <ManifestoReader />
     </div>
   </section>
 
-  <!-- Notice of Attention & Physical Address -->
-  <section class="section-y bg-canvas">
-    <div class="container-x max-w-3xl text-center space-y-4">
-      <h2 class="type-heading text-ink text-balance">
-        ¿Tienes dudas sobre los requisitos o el protocolo de ingreso?
-      </h2>
-      <p class="text-sm md:text-base text-muted leading-relaxed text-pretty">
-        Estamos a tu disposición en Av. Niños Héroes 1275, Colima, o vía WhatsApp al{" "}
-        <a href={waLink("Hola Lugo Vid, tengo dudas sobre los términos del servicio")} target="_blank" rel="noopener noreferrer" class="font-bold text-primary-ink underline">
+  <section class="bg-canvas py-12 md:py-16" aria-labelledby="firmar-titulo">
+    <div class="container-x">
+      <div class="mx-auto flex max-w-3xl flex-col items-start gap-5 rounded-3xl bg-panel p-6 shadow-e1 ring-1 ring-line sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <h2 id="firmar-titulo" class="text-lg font-bold text-ink">¿Ya lo leíste?</h2>
+          <p class="mt-1 text-sm leading-relaxed text-muted">Completa tus datos y fírmalo en la página de contacto.</p>
+        </div>
+        <a href="/contacto#manifiesto-form" class="btn btn-primary shrink-0">
+          <FaFileSignature className="text-sm" aria-hidden="true" />
+          Ir a firmar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y bg-canvas-alt">
+    <div class="container-x max-w-3xl space-y-4 text-center">
+      <h2 class="type-heading text-balance text-ink">¿Dudas sobre alguna cláusula?</h2>
+      <p class="text-sm leading-relaxed text-pretty text-muted md:text-base">
+        Visítanos en {ADDRESS} o escríbenos por WhatsApp al{" "}
+        <a
+          href={waLink("Hola LugoVID, tengo dudas sobre los términos y condiciones")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-primary-ink underline underline-offset-4"
+        >
           {PHONE_DISPLAY}
         </a>
-        . Recuerda que no recibimos ni entregamos mascotas fuera de nuestros horarios oficiales por respeto al descanso del grupo.
+        . Recuerda que solo recibimos y entregamos perritos dentro de nuestros horarios.
       </p>
     </div>
   </section>
 
   <CtaSection
-    title="¿Listo para agendar el día de valoración de tu perrito?"
-    description="Escríbenos por WhatsApp para coordinar la fecha de guardería previa y resolver cualquier inquietud sobre la estancia de tu mejor amigo."
+    title="¿Listo para su primera estancia?"
+    description="Escríbenos por WhatsApp para apartar fecha y resolver cualquier duda sobre la estancia de tu mejor amigo."
     primaryLabel="Escribir por WhatsApp"
-    primaryHref={waLink("Hola Lugo Vid, deseo agendar el día de valoración previa para mi perrito")}
+    primaryHref={waLink("Hola LugoVID, quiero apartar una estancia para mi perrito")}
     primaryExternal={true}
     secondaryLabel="Llamar ahora"
     secondaryHref={TEL_HREF}
   />
 </Layout>
-

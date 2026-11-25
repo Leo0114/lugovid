@@ -9,7 +9,7 @@ icon: cake
 tone: rose
 order: 3
 featured: true
-location: "Instalaciones Lugo Vid"
+location: "Instalaciones LugoVID"
 price:
   amount: 250
   unit: "festejado"
@@ -19,7 +19,7 @@ highlights:
   - "Fotografía digital conmemorativa"
   - "Juegos grupales y dinámica festiva"
 cover: "../../assets/images/eventos/cumple.avif"
-coverAlt: "Fiesta de cumpleaños perruna en Lugo Vid"
+coverAlt: "Fiesta de cumpleaños perruna en LugoVID"
 ---
 
 ¡Una fiesta hecha a su medida! Dedicamos el último sábado de cada mes a consentir y celebrar la vida de nuestros perritos cumpleañeros con ingredientes 100% seguros y aptos para su consumo.

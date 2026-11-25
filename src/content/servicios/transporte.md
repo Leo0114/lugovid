@@ -9,9 +9,9 @@ order: 5
 featured: false
 schedule: "L–V 8:00 a 19:00 · Sáb 8:00 a 17:00"
 price:
-  amount: 100
+  amount: 50
   unit: "viaje"
-  note: "Tarifa para la zona urbana de Colima y Villa de Álvarez."
+  note: "Desde $50 por viaje en la zona urbana de Colima y Villa de Álvarez."
 includes:
   - "Vehículo adaptado, ventilado y seguro"
   - "Sujeción y arnés de seguridad para el viaje"

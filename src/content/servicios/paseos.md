@@ -21,7 +21,7 @@ coverAlt: "Perrito paseando feliz"
 gallery: "gall/paseo"
 ---
 
-El ejercicio regular es esencial para reducir el estrés, la ansiedad por separación y los problemas de conducta en el hogar. En Lugo Vid diseñamos paseos seguros adaptados a la condición física y edad de tu compañero.
+El ejercicio regular es esencial para reducir el estrés, la ansiedad por separación y los problemas de conducta en el hogar. En LugoVID diseñamos paseos seguros adaptados a la condición física y edad de tu compañero.
 
 ## ¿Qué incluye cada paseo?
 

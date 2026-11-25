@@ -20,7 +20,7 @@ includes:
   - "Estructura, rutinas y adaptación sin jaulas"
   - "Asesoría continua para la familia en casa"
 cover: "../../assets/images/contacto.avif"
-coverAlt: "Educación y socialización canina Lugo Vid"
+coverAlt: "Educación y socialización canina LugoVID"
 ---
 
 Nuestra Escuela Canina es un programa continuo de educación, socialización y hábitos de convivencia en un entorno 100% libre de jaulas y en grupos controlados. Está enfocado en el bienestar, la comunicación asertiva y la estructura familiar.

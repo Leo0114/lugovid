@@ -6,7 +6,7 @@ export default function FloatingSocials() {
   const [isOpen, setIsOpen] = useState(false);
 
   const phone = "3125938264";
-  const defaultMsg = encodeURIComponent("¡Hola! Me gustaría cotizar y pedir informes sobre sus servicios en la Guardería Canina Lugo Vid.");
+  const defaultMsg = encodeURIComponent("¡Hola! Me gustaría cotizar y pedir informes sobre sus servicios en la Guardería Canina LugoVID.");
   const waUrl = `https://wa.me/52${phone}?text=${defaultMsg}`;
 
   const socials = [
@@ -34,9 +34,9 @@ export default function FloatingSocials() {
     {
       name: "Facebook",
       icon: <FaFacebookF className="text-xl" />,
-      url: "https://www.facebook.com/p/Lugovid-100089677875237/",
+      url: "https://www.facebook.com/p/LugoVID-100089677875237/",
       bg: "bg-secondary hover:bg-secondary-dark text-white",
-      label: "Lugovid en Facebook",
+      label: "LugoVID en Facebook",
     },
     {
       name: "Llamada Directa",
@@ -59,7 +59,7 @@ export default function FloatingSocials() {
             </span>
             <span className="text-[10px] text-muted font-normal flex items-center gap-1">
               <IoPaw className="text-secondary-ink text-[11px]" />
-              <span>Lugo Vid</span>
+              <span>LugoVID</span>
             </span>
           </div>
 

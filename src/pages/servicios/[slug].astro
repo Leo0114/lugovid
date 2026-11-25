@@ -41,11 +41,11 @@ const {
 } = entry.data;
 const { Content } = await render(entry);
 const others = (await getServicios()).filter((s) => s.id !== entry.id);
-const message = `Hola Lugo Vid, quiero información del servicio: ${title}`;
+const message = `Hola LugoVID, quiero información del servicio: ${title}`;
 ---
 
 <Layout
-  title={`${title} | Lugo Vid Colima`}
+  title={`${title} | LugoVID Colima`}
   description={summary}
   image={cover?.src}
   imageAlt={coverAlt ?? title}

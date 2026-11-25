@@ -113,7 +113,7 @@ export default function TermsConsentModal({
             </div>
             <div>
               <h4 className="text-sm font-bold text-ink">
-                Protocolo de ingreso Lugo Vid
+                Protocolo de ingreso LugoVID
               </h4>
               <p className="text-xs text-muted mt-0.5">
                 Requerimos valoración previa de guardería, cartilla al día y aceptación de los términos del servicio.
@@ -214,7 +214,7 @@ export default function TermsConsentModal({
             {/* Note & Actions Footer */}
             <div className="p-4 rounded-2xl bg-canvas-alt border border-line text-xs text-muted space-y-2">
               <p>
-                <strong>Importante:</strong> Al contratar cualquier servicio en Lugo Vid, el tutor
+                <strong>Importante:</strong> Al contratar cualquier servicio en LugoVID, el tutor
                 acepta la autorización médica para emergencias y los horarios de atención (lunes a viernes
                 de 8:00 a 19:00, sábado de 8:00 a 17:00 y domingo de 10:00 a 13:00).
               </p>

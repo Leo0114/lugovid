@@ -9,7 +9,7 @@ icon: dog
 tone: secondary
 order: 2
 featured: true
-location: "Instalaciones Lugo Vid"
+location: "Instalaciones LugoVID"
 price:
   amount: 90
   unit: "perrito"
@@ -19,7 +19,7 @@ highlights:
   - "Corrección positiva y lectura de señales"
   - "Ambiente seguro dentro de casa y patio"
 cover: "../../assets/images/eventos/social.webp"
-coverAlt: "Perrito en sesión de socialización en Lugo Vid"
+coverAlt: "Perrito en sesión de socialización en LugoVID"
 ---
 
 Aprender a convivir con otros perros de manera tranquila es la base para paseos sin tirones ni ladridos. En nuestras tardes de socialización promovemos encuentros armónicos y respetuosos.

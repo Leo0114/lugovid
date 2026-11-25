@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { entry, class: className = "" } = Astro.props;
-const { title, summary, weekly, price, priceNote, validUntil, cover, coverAlt, message } = entry.data;
+const { title, summary, weekly, badge, price, priceNote, validUntil, cover, coverAlt, message } = entry.data;
 
 const until = validUntil
   ? new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long" }).format(validUntil)
@@ -43,7 +43,7 @@ const until = validUntil
         weekly ? "bg-accent text-baseBlack" : "bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md",
       ]}
     >
-      {weekly ? "Oferta de la semana" : "Promoción"}
+      {badge ?? (weekly ? "Oferta de la semana" : "Promoción")}
     </span>
     {until && <span class="text-[12px] font-medium text-white/70">Hasta el {until}</span>}
   </div>
@@ -65,7 +65,7 @@ const until = validUntil
     <p class="mt-1 line-clamp-2 max-w-sm text-sm leading-relaxed text-white/75">{summary}</p>
 
     <a
-      href={waLink(message ?? `Hola Lugo Vid, me interesa la promoción: ${title}`)}
+      href={waLink(message ?? `Hola LugoVID, me interesa la promoción: ${title}`)}
       target="_blank"
       rel="noopener noreferrer"
       class="press mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-baseBlack transition-colors hover:bg-accent-light"

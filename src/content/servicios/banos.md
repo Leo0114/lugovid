@@ -7,7 +7,7 @@ icon: shower
 tone: sky
 order: 4
 featured: true
-schedule: "L–V 8:00 a 19:00 · Sáb 8:00 a 17:00 · Dom 10:00 a 13:00"
+schedule: "Por cita · L–V 8:00 a 19:00 · Sáb 8:00 a 17:00 · Dom 10:00 a 13:00"
 price:
   tariff: baños
   unit: "servicio"

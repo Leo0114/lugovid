@@ -66,7 +66,7 @@ export interface Extra {
 
 export const EXTRAS: Extra[] = [
   { id: "bano", label: "Baño de salida", tariff: "baños" },
-  { id: "transporte", label: "Transporte redondo en Colima", amount: 120 },
+  { id: "transporte", label: "Transporte en Colima (por viaje)", amount: 50 },
 ];
 
 export const extraPrice = (extra: Extra, size: DogSize, hair: HairLength) =>

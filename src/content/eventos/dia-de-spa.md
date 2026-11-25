@@ -10,7 +10,7 @@ icon: shower
 tone: emerald
 order: 4
 featured: false
-location: "Instalaciones Lugo Vid"
+location: "Instalaciones LugoVID"
 highlights:
   - "Baño aromaterapéutico antiestrés"
   - "Mascarilla facial e hidratación de cojinetes"

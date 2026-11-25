@@ -1,6 +1,6 @@
 export const lugoData = {
   informacionGeneral: {
-    nombreNegocio: "Lugo Vid",
+    nombreNegocio: "LugoVID",
     comoNace: "Casualidad, comenzó a cuidar un perro, y la fueron recomendado",
     mercadoDesde: "Septiembre 2021",
     ubicacionFisica: "AV. Niños heroes 1275, Oriental Sur, Colima, Colima",
@@ -152,9 +152,9 @@ export const lugoData = {
   estrategiaContenido: [
     {
       id: 1,
-      titulo: "Vida en Lugo Vid (Experiencia Real)",
+      titulo: "Vida en LugoVID (Experiencia Real)",
       objetivo: "Mostrar cómo viven los perros durante su estancia.",
-      queSePublica: ["Juegos", "Paseos", "Descansos", "Convivencia", "Momentos espontáneos", "“Un día en Lugo Vid”"],
+      queSePublica: ["Juegos", "Paseos", "Descansos", "Convivencia", "Momentos espontáneos", "“Un día en LugoVID”"],
       emocionQueActiva: "Tranquilidad y felicidad.",
       mensajesClave: [
         "“Así se divierte Goro durante su estancia.”",

@@ -1,0 +1,70 @@
+---
+/**
+ * Home: products and preventive health (src/constants/tienda.ts), with a
+ * photo beside the copy.
+ */
+import { FaCheck, FaWhatsapp } from "react-icons/fa";
+import { FiArrowRight } from "react-icons/fi";
+import SplitFeature from "@/components/shared/SplitFeature.astro";
+import { CARE_GROUPS, TIENDA_INTRO, TIENDA_TITULO } from "@/constants/tienda";
+import { waLink } from "@/lib/contact";
+import image from "@/assets/images/promos/guarde.avif";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<section id="tienda" class:list={["section-y scroll-mt-20", className]}>
+  <div class="container-x">
+    <SplitFeature
+      title={TIENDA_TITULO}
+      body={[TIENDA_INTRO]}
+      image={image}
+      imageAlt="Perrito recibiendo cariño y revisión en LugoVID"
+      imageSide="left"
+    >
+      <div class="mt-8 grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2">
+        {
+          CARE_GROUPS.map((group) => (
+            <div>
+              <h3 class="text-base font-bold text-ink">{group.title}</h3>
+              <p class="mt-1 text-sm text-muted">{group.description}</p>
+              <ul class="mt-4 space-y-2.5">
+                {group.items.map((item) => (
+                  <li class="flex items-center gap-2.5 text-[15px] text-ink">
+                    <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary-ink">
+                      <FaCheck className="h-2.5 w-2.5" aria-hidden="true" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a
+          href={waLink("Hola LugoVID, quiero preguntar por un producto o servicio de salud para mi perrito")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn bg-[#25D366] text-[#06361b] hover:bg-[#2ee072]"
+        >
+          <FaWhatsapp className="text-lg" aria-hidden="true" />
+          Preguntar disponibilidad
+        </a>
+        <a href="#ofertas" class="group inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink">
+          Ver promociones
+          <FiArrowRight
+            className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
+    </SplitFeature>
+  </div>
+</section>

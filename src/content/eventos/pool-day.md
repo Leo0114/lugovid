@@ -9,7 +9,7 @@ icon: pool
 tone: sky
 order: 1
 featured: true
-location: "Instalaciones Lugo Vid"
+location: "Instalaciones LugoVID"
 price:
   amount: 150
   unit: "perrito"
@@ -19,7 +19,7 @@ highlights:
   - "Juguetes acuáticos flotantes"
   - "Supervisión permanente y secado cuidadoso"
 cover: "../../assets/images/eventos/poolP.avif"
-coverAlt: "Perritos nadando en la alberca de Lugo Vid"
+coverAlt: "Perritos nadando en la alberca de LugoVID"
 ---
 
 El calor de Colima se disfruta mejor con un chapuzón entre amigos. Nuestro Pool Day sabatino es la actividad favorita de los perritos enérgicos que aman el agua y el juego al aire libre.

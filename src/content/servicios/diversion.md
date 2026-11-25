@@ -18,7 +18,7 @@ includes:
   - "Asoleadero para descansar y secarse al sol"
   - "Supervisión cercana del equipo de cuidadores"
 cover: "../../assets/images/contacto.avif"
-coverAlt: "Perritos en la alberca de Lugo Vid"
+coverAlt: "Perritos en la alberca de LugoVID"
 ---
 
 Los perritos necesitan socializar, jugar y refrescarse. Nuestra área de alberca y recreación al aire libre está diseñada para estimular sus sentidos y fomentar una convivencia positiva entre amigos de cuatro patas.
